@@ -1,0 +1,76 @@
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: 6px 10px;
+  border-radius: var(--ds-radius-chip);
+  border: var(--ds-border-width-divider) solid transparent;
+  font: var(--ds-text-label);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ds-tag--md {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.ds-tag--ink {
+  background: var(--ds-color-ink);
+  color: var(--ds-color-white);
+}
+
+.ds-tag--white {
+  background: var(--ds-color-white);
+  color: var(--ds-color-ink);
+}
+
+.ds-tag--accent {
+  background: var(--ds-color-accent);
+  color: var(--ds-color-ink);
+}
+
+.ds-tag--outline {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+/* Status tags are meant for ink surfaces only */
+.ds-tag--online,
+.ds-tag--wip {
+  background: var(--ds-color-ink-800);
+}
+
+.ds-tag--online {
+  border-color: var(--ds-color-online);
+  color: var(--ds-color-online);
+}
+
+.ds-tag--wip {
+  border-color: var(--ds-color-wip);
+  color: var(--ds-color-wip);
+}
+
+.ds-tag__dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: currentColor;
+}
+
+.ds-tag--online .ds-tag__dot {
+  border-radius: 50%;
+}
+
+button.ds-tag {
+  cursor: pointer;
+  min-height: var(--ds-control-sm);
+}
+
+button.ds-tag:focus-visible {
+  outline: 3px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}

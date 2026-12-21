@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/blocks';
+import { IntroHeader } from './IntroHeader';
+
+<Meta title="Introduction" />
+
+<IntroHeader />
+
+Design system for the **428** technical SMP server. Paper background, ink text, and `#E74161` pink reserved for what matters.
+
+## Principles
+
+1. **Pink, sparingly.** Only for the primary action on each screen, the active state (current link, current slide) and highlighted tags. Never as a section background.
+2. **Pixel type.** Geist Pixel for everything, with a single weight. Unbounded only for large titles.
+3. **Solid borders.** A 3 px ink border on every component; a hard shadow that sinks when pressed.
+4. **Green and yellow on ink only.** They are status signals, not decoration.
+5. **No block textures or emojis.** The nod to Minecraft lives in the pixel and in the data.
+
+## Structure
+
+Components follow atomic design. Each one only uses pieces from its own level or below.
+
+- **Foundations** — colors, typography, spacing and icons.
+- **Atoms** — a single piece with a single job: `Button`, `Icon`, `Tag`.
+- **Molecules** — a few pieces that solve one task: `TextField`, `StatTile`.
+- **Organisms** — a complete block of interface: `Navbar`, `ProjectCard`.
+
+Full pages belong in the app, not in the design system.
+
+## Usage
+
+```tsx
+import '@428world/design-system/src/tokens/tokens.css';
+import { Button, Navbar, CopyIpButton } from '@428world/design-system';
+```
+
+Geist Pixel (OFL-1.1) ships with the tokens. Unbounded loads from Google Fonts: copy the `<link>` from `.storybook/preview-head.html` into your site's `<head>`.

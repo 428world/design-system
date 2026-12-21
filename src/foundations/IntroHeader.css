@@ -1,0 +1,69 @@
+.ds-intro {
+  container-type: inline-size;
+  margin-bottom: var(--ds-space-6);
+}
+
+/* 1280 x 400 artwork, scaled to the width of the docs page */
+.ds-intro__banner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ds-space-5);
+  padding-right: 5cqw;
+  overflow: hidden;
+  border-bottom: 10px solid var(--ds-color-ink);
+  color: var(--ds-color-ink);
+}
+
+.ds-intro__text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: var(--ds-space-4) 0 var(--ds-space-7);
+}
+
+.ds-intro__package {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  font: 400 15px/1 var(--ds-font-body);
+  letter-spacing: 0.04em;
+}
+
+.ds-intro__title {
+  margin: 0;
+  font: 900 clamp(32px, 7cqw, 76px) / 0.95 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-display);
+  white-space: nowrap;
+}
+
+.ds-intro__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.ds-intro__cat {
+  display: block;
+  flex: 0 1 auto;
+  width: min(404px, 32cqw);
+  height: auto;
+}
+
+@container (max-width: 640px) {
+  .ds-intro__banner {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-right: 0;
+  }
+
+  .ds-intro__text {
+    align-self: flex-start;
+    padding: 0 0 var(--ds-space-6);
+  }
+
+  .ds-intro__cat {
+    width: min(260px, 70cqw);
+  }
+}

@@ -1,0 +1,32 @@
+.ds-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--ds-fg-default);
+}
+
+.ds-heading--inverse {
+  color: var(--ds-fg-inverse);
+}
+
+.ds-heading__eyebrow {
+  font: var(--ds-text-label);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ds-heading--inverse .ds-heading__eyebrow {
+  color: var(--ds-fg-inverse-muted);
+}
+
+.ds-heading__title {
+  margin: 0;
+  font: 900 clamp(36px, 5vw, 64px) / 1 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-display);
+}
+
+.ds-heading--hero .ds-heading__title {
+  font: 900 clamp(36px, 8vw, 112px) / 0.92 var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-display);
+}

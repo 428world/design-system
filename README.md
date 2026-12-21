@@ -1,0 +1,78 @@
+![428 Design System](.github/header.png)
+
+# 428 Design System · Melon Slice
+
+React + TypeScript component library for the 428 technical SMP website, documented in Storybook 8.
+
+Paper background, ink text, and `#E74161` reserved for emphasis.
+
+## Getting started
+
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static build in storybook-static/
+npm run typecheck
+```
+
+## Structure
+
+```
+.storybook/            Storybook config (Unbounded in preview-head.html, backgrounds paper/white/ink)
+src/tokens/tokens.css  CSS custom properties: colors, type, spacing, radii, shadows, motion
+src/tokens/tokens.ts   Same tokens as JS values
+src/foundations/       MDX docs: Introduction, Colors, Typography, Spacing, Icons
+src/components/        One folder per component: .tsx + .css + .stories.tsx
+src/index.ts           Public exports
+```
+
+## Components
+
+Storybook groups them with atomic design. A component only uses pieces from its own level or below. Full pages belong in the app, not here.
+
+### Atoms
+
+| Component | Purpose |
+| --- | --- |
+| `Icon` | Pixelarticons set, filled, at 12, 16, 24 or 48px (block, redstone, pin, clock, users…) |
+| `Logo` | Cat + “428” wordmark (Unbounded or Geist Pixel), icon variant, icon-only |
+| `Button` / `ButtonLink` | primary, accent, secondary, ghost · md/sm · icon-only · on-ink |
+| `Tag` / `FilterTag` | Categories, online / WIP status, filter rows |
+| `ProgressBar` | Project progress with accessible `progressbar` role |
+| `SkinAvatar` | Minecraft skin face, shows the nick on hover (mc-heads.net by default, or your own `src`) |
+| `Card` | Base surface: light or ink, optional hard shadow |
+
+### Molecules
+
+| Component | Purpose |
+| --- | --- |
+| `TextField` | Label, helper, error, monospace option |
+| `SegmentedControl` | Radio-group with arrow-key navigation |
+| `CopyIpButton` | Copies the server IP to the clipboard |
+| `SectionHeading` | Eyebrow + section/hero title |
+| `StatTile` | One server metric |
+| `Timeline` | Server log |
+
+### Organisms
+
+| Component | Purpose |
+| --- | --- |
+| `Navbar` | Top navigation with current-page accent |
+| `Footer` | Site footer |
+| `Carousel` | Progress gallery: arrows, bars, keyboard, optional autoplay (respects reduced motion) |
+| `ServerStatusCard` | Live status panel |
+| `ProfileCard` | Shareable member card for the profile generator |
+| `ProjectCard` | Project feed card, completed or in progress |
+
+## Using in an app
+
+1. Import the tokens once: `import './path/to/src/tokens/tokens.css'`.
+2. Geist Pixel comes with the tokens. For Unbounded, add the Google Fonts `<link>` from `.storybook/preview-head.html` to your `<head>`.
+3. Import components from `src/index.ts`.
+
+Placeholders like `[SERVER IP]`, `[TPS]` or `[DATE]` in stories are meant to be replaced with live data.
+
+## Third-party assets
+
+- Geist Pixel Square, OFL-1.1: `src/assets/fonts/GeistPixel-LICENSE.txt`
+- Pixelarticons, MIT: `src/components/Icon/pixelarticons-LICENSE.txt`

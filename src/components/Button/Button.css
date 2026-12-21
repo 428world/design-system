@@ -1,0 +1,110 @@
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  height: var(--ds-control-md);
+  padding: 0 var(--ds-space-5);
+  border: var(--ds-border-width) solid var(--ds-border-default);
+  border-radius: var(--ds-radius-control);
+  font: 400 16px/1 var(--ds-font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--ds-shadow-rest);
+  transition:
+    transform var(--ds-duration-fast),
+    box-shadow var(--ds-duration-fast);
+}
+
+.ds-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--ds-shadow-raised);
+}
+
+.ds-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--ds-shadow-pressed);
+}
+
+.ds-button:focus-visible {
+  outline: 3px solid var(--ds-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Variants */
+.ds-button--primary {
+  background: var(--ds-color-ink);
+  color: var(--ds-color-white);
+}
+
+.ds-button--accent {
+  background: var(--ds-color-accent);
+  color: var(--ds-color-ink);
+}
+
+.ds-button--secondary {
+  background: var(--ds-color-white);
+  color: var(--ds-color-ink);
+}
+
+.ds-button--ghost {
+  background: transparent;
+  color: var(--ds-color-ink);
+  box-shadow: none;
+}
+
+.ds-button--ghost:hover,
+.ds-button--ghost:active {
+  transform: none;
+  box-shadow: none;
+  background: var(--ds-color-white);
+}
+
+/* Inverse (on ink surfaces) */
+.ds-button--on-ink {
+  border-color: var(--ds-color-white);
+  box-shadow: none;
+}
+
+.ds-button--on-ink.ds-button--primary {
+  background: var(--ds-color-ink);
+  color: var(--ds-color-white);
+}
+
+.ds-button--on-ink:hover,
+.ds-button--on-ink:active {
+  box-shadow: none;
+}
+
+/* Sizes */
+.ds-button--sm {
+  height: var(--ds-control-sm);
+  padding: 0 var(--ds-space-4);
+  font-size: 15px;
+}
+
+.ds-button--icon-only {
+  width: var(--ds-control-md);
+  padding: 0;
+}
+
+.ds-button--sm.ds-button--icon-only {
+  width: var(--ds-control-sm);
+}
+
+.ds-button--full {
+  width: 100%;
+}
+
+/* Disabled */
+.ds-button:disabled,
+.ds-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  background: var(--ds-color-accent-100);
+  color: var(--ds-fg-muted);
+  border-style: dashed;
+  border-color: var(--ds-fg-muted);
+  box-shadow: none;
+  transform: none;
+}

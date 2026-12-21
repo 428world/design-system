@@ -1,0 +1,138 @@
+/*
+ * 428 Design System — Melon Slice palette.
+ * Paper background, ink text, and #E74161 reserved for emphasis only.
+ */
+
+/* Geist Pixel Square (OFL-1.1). It only ships weight 400. */
+@font-face {
+  font-family: 'GeistPixel';
+  src: url('../assets/fonts/GeistPixel-Square.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Color — base */
+  --ds-color-paper: #f5f3f0;
+  --ds-color-white: #ffffff;
+  --ds-color-ink: #1c1a1f;
+  --ds-color-ink-800: #2a2730;
+  --ds-color-graphite: #3a3640;
+  --ds-color-text-muted: #5e5966;
+  --ds-color-text-on-ink-muted: #b8b2bf;
+  --ds-color-slot: #ece8ef;
+
+  /* Color — accent (use sparingly) */
+  --ds-color-accent: #e74161;
+  --ds-color-accent-100: #fce3e9;
+  --ds-color-accent-600: #c42d4c;
+
+  /* Color — status (only on ink surfaces) */
+  --ds-color-online: #3ddc84;
+  --ds-color-wip: #ffc94d;
+
+  /* Semantic aliases */
+  --ds-bg-page: var(--ds-color-paper);
+  --ds-bg-surface: var(--ds-color-white);
+  --ds-bg-inverse: var(--ds-color-ink);
+  --ds-bg-inverse-raised: var(--ds-color-ink-800);
+  --ds-fg-default: var(--ds-color-ink);
+  --ds-fg-muted: var(--ds-color-text-muted);
+  --ds-fg-inverse: var(--ds-color-white);
+  --ds-fg-inverse-muted: var(--ds-color-text-on-ink-muted);
+  --ds-border-default: var(--ds-color-ink);
+  --ds-focus-ring: var(--ds-color-accent);
+
+  /* Typography */
+  --ds-font-display: 'Unbounded', 'Arial Black', sans-serif;
+  --ds-font-body: 'GeistPixel', ui-monospace, monospace;
+  --ds-font-mono: 'GeistPixel', ui-monospace, monospace;
+
+  --ds-text-display: 900 88px/0.95 var(--ds-font-display);
+  --ds-text-h1: 800 56px/1.05 var(--ds-font-display);
+  --ds-text-h2: 800 32px/1.15 var(--ds-font-display);
+  --ds-text-h3: 400 24px/1.2 var(--ds-font-body);
+  --ds-text-body-lg: 400 20px/1.55 var(--ds-font-body);
+  --ds-text-body: 400 16px/1.6 var(--ds-font-body);
+  --ds-text-body-sm: 400 14px/1.5 var(--ds-font-body);
+  --ds-text-data: 400 14px/1.5 var(--ds-font-mono);
+  --ds-text-label: 400 12px/1.2 var(--ds-font-mono);
+  --ds-tracking-display: -0.04em;
+  --ds-tracking-title: -0.02em;
+  --ds-tracking-logo: -0.06em;
+  --ds-tracking-label: 0.12em;
+
+  /* Spacing (4 px base) */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-space-8: 64px;
+  --ds-space-9: 96px;
+
+  /* Radii */
+  --ds-radius-chip: 6px;
+  --ds-radius-control: 12px;
+  --ds-radius-card: 20px;
+  --ds-radius-panel: 28px;
+
+  /* Borders & shadows */
+  --ds-border-width: 3px;
+  --ds-border-width-divider: 2px;
+  --ds-shadow-rest: 4px 4px 0 var(--ds-color-ink);
+  --ds-shadow-raised: 6px 6px 0 var(--ds-color-ink);
+  --ds-shadow-pressed: 1px 1px 0 var(--ds-color-ink);
+  --ds-shadow-on-ink: 8px 8px 0 var(--ds-color-graphite);
+
+  /* Motion */
+  --ds-duration-fast: 80ms;
+  --ds-duration-slide: 450ms;
+  --ds-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Control sizes (touch targets >= 44px) */
+  --ds-control-sm: 44px;
+  --ds-control-md: 52px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-slide: 0ms;
+  }
+}
+
+/* Base reset applied to every component root */
+.ds-root,
+.ds-root * {
+  box-sizing: border-box;
+  font-synthesis: none;
+}
+
+.ds-root strong,
+.ds-root b,
+.ds-root label {
+  font-weight: 400;
+}
+
+.ds-root button,
+.ds-root input,
+.ds-root select,
+.ds-root textarea {
+  font-family: var(--ds-font-body);
+}
+
+.ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

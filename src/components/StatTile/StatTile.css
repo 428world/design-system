@@ -1,0 +1,43 @@
+.ds-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--ds-bg-inverse-raised);
+  color: var(--ds-fg-inverse);
+}
+
+.ds-stat--light {
+  background: var(--ds-bg-surface);
+  color: var(--ds-fg-default);
+  border: var(--ds-border-width) solid var(--ds-border-default);
+}
+
+.ds-stat__label {
+  font: var(--ds-text-label);
+  font-size: 11px;
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  color: var(--ds-fg-inverse-muted);
+}
+
+.ds-stat--light .ds-stat__label {
+  color: var(--ds-fg-muted);
+}
+
+.ds-stat__value {
+  font: 400 24px/1.15 var(--ds-font-body);
+  overflow-wrap: anywhere;
+}
+
+.ds-stat__hint {
+  font: var(--ds-text-data);
+  font-size: 12px;
+  color: var(--ds-fg-inverse-muted);
+}
+
+.ds-stat--light .ds-stat__hint {
+  color: var(--ds-fg-muted);
+}

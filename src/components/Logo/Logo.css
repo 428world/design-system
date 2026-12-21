@@ -1,0 +1,37 @@
+.ds-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--ds-fg-default);
+  text-decoration: none;
+  font-size: var(--ds-logo-size, 28px);
+}
+
+.ds-logo--inverse {
+  color: var(--ds-fg-inverse);
+}
+
+.ds-logo__mark {
+  display: block;
+  height: 1.3em;
+  width: auto;
+}
+
+.ds-logo__icon {
+  display: block;
+  width: 1.55em;
+  height: 1.55em;
+}
+
+.ds-logo__word {
+  font-family: var(--ds-font-display);
+  font-weight: 900;
+  letter-spacing: var(--ds-tracking-logo);
+  line-height: 1;
+}
+
+.ds-logo__word--pixel {
+  font-family: var(--ds-font-body);
+  font-weight: 400;
+  letter-spacing: 0;
+}

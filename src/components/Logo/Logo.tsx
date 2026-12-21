@@ -1,0 +1,45 @@
+import type { HTMLAttributes } from 'react';
+import catMark from '../../assets/cat-mark.png';
+import appIcon from '../../assets/app-icon.png';
+import { cx } from '../../utils/cx';
+import './Logo.css';
+
+export interface LogoProps extends HTMLAttributes<HTMLSpanElement> {
+  /**
+   * `mark`: black cat + wordmark (on paper, white or accent).
+   * `icon`: app icon + wordmark (works on ink).
+   * `icon-only`: app icon alone (nav, favicon, avatars).
+   */
+  variant?: 'mark' | 'icon' | 'icon-only';
+  /** Wordmark typeface: `display` (Unbounded, navbar) or `pixel` (Geist Pixel, everywhere else). */
+  wordmark?: 'display' | 'pixel';
+  /** Use on ink surfaces: white wordmark. Forces the icon variant for the cat. */
+  inverse?: boolean;
+  /** Wordmark font size in px; the image scales with it. */
+  size?: number;
+}
+
+export function Logo({ variant = 'icon', wordmark = 'display', inverse = false, size = 28, className, style, ...rest }: LogoProps) {
+  // The black cat disappears on ink, so inverse always uses the app icon.
+  const resolved = inverse && variant === 'mark' ? 'icon' : variant;
+  return (
+    <span
+      className={cx('ds-root', 'ds-logo', inverse && 'ds-logo--inverse', className)}
+      style={{ ['--ds-logo-size' as string]: `${size}px`, ...style }}
+      role="img"
+      aria-label="428"
+      {...rest}
+    >
+      {resolved === 'mark' ? (
+        <img className="ds-logo__mark" src={catMark} alt="" />
+      ) : (
+        <img className="ds-logo__icon" src={appIcon} alt="" />
+      )}
+      {resolved !== 'icon-only' && (
+        <span className={cx('ds-logo__word', wordmark === 'pixel' && 'ds-logo__word--pixel')} aria-hidden="true">
+          428
+        </span>
+      )}
+    </span>
+  );
+}

@@ -1,0 +1,28 @@
+.ds-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+
+.ds-progress__track {
+  height: 14px;
+  padding: 2px;
+  border: var(--ds-border-width-divider) solid currentColor;
+  border-radius: var(--ds-radius-chip);
+}
+
+.ds-progress__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ds-progress-color, var(--ds-color-wip));
+  transition: width var(--ds-duration-slide) var(--ds-ease-out);
+}
+
+.ds-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  font: var(--ds-text-data);
+  font-size: 13px;
+  opacity: 0.85;
+}

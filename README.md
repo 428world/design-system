@@ -48,7 +48,6 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | --- | --- |
 | `TextField` | Label, helper, error, monospace option |
 | `SegmentedControl` | Radio-group with arrow-key navigation |
-| `CopyIpButton` | Copies the server IP to the clipboard |
 | `SectionHeading` | Eyebrow + section/hero title |
 | `StatTile` | One server metric |
 | `Timeline` | Server log |
@@ -70,9 +69,15 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 2. Geist Pixel comes with the tokens. For Unbounded, add the Google Fonts `<link>` from `.storybook/preview-head.html` to your `<head>`.
 3. Import components from `src/index.ts`.
 
-Placeholders like `[SERVER IP]`, `[TPS]` or `[DATE]` in stories are meant to be replaced with live data.
+Placeholders like `[TPS]` or `[DATE]` in stories are meant to be replaced with live data.
 
 ## Third-party assets
 
 - Geist Pixel Square, OFL-1.1: `src/assets/fonts/GeistPixel-LICENSE.txt`
 - Pixelarticons, MIT: `src/components/Icon/pixelarticons-LICENSE.txt`
+
+## License
+
+The code is available under the [MIT License](LICENSE).
+
+The license does not cover the 428 name, the logos, the cat artwork (including `.github/header.png`) or the skin faces in `src/assets`. All rights to them are reserved. Third-party assets keep their own licenses, listed above.

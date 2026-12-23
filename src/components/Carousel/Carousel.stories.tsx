@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { Carousel } from './Carousel';
 import { SectionHeading } from '../SectionHeading/SectionHeading';
 
@@ -14,7 +14,8 @@ const slides = [
 const meta = {
   title: 'Organisms/Carousel',
   component: Carousel,
-  parameters: { backgrounds: { default: 'ink' }, layout: 'padded' },
+  globals: { backgrounds: { value: 'ink' } },
+  parameters: { layout: 'padded' },
   args: {
     slides,
     heading: <SectionHeading eyebrow="Season gallery" title="Progress" inverse />,

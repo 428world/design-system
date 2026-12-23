@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SkinAvatar } from './SkinAvatar';
 import faceA from '../../assets/faces/face-A.png';
 import faceB from '../../assets/faces/face-B.png';

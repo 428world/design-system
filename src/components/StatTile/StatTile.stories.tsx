@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StatTile } from './StatTile';
 
 const meta = {
@@ -14,4 +14,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Light: Story = { args: { tone: 'light', label: 'Iron farm', value: '[N] items/h', hint: 'x [X] · z [Z]' } };
 
-export const Ink: Story = { parameters: { backgrounds: { default: 'ink' } } };
+export const Ink: Story = { globals: { backgrounds: { value: 'ink' } } };

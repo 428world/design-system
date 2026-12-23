@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SectionHeading } from './SectionHeading';
 
 const meta = {
@@ -19,5 +19,5 @@ export const Hero: Story = {
 
 export const Inverse: Story = {
   args: { inverse: true, title: 'Progress' },
-  parameters: { backgrounds: { default: 'ink' } },
+  globals: { backgrounds: { value: 'ink' } },
 };

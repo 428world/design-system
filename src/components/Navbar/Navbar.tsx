@@ -13,7 +13,7 @@ export interface NavbarProps extends HTMLAttributes<HTMLElement> {
   /** href of the current page; that link gets the accent underline. */
   currentHref?: string;
   homeHref?: string;
-  /** Right slot, usually <CopyIpButton />. */
+  /** Right slot, for example a button. */
   action?: ReactNode;
 }
 

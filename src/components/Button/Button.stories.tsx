@@ -28,7 +28,7 @@ export const Accent: Story = {
   },
 };
 
-export const Secondary: Story = { args: { variant: 'secondary', children: 'Join the Discord' } };
+export const Secondary: Story = { args: { variant: 'secondary', children: 'View projects' } };
 
 export const Ghost: Story = { args: { variant: 'ghost', children: 'Cancel', size: 'sm' } };
 

@@ -18,8 +18,6 @@ export { TextField } from './components/TextField/TextField';
 export type { TextFieldProps } from './components/TextField/TextField';
 export { SegmentedControl } from './components/SegmentedControl/SegmentedControl';
 export type { SegmentedControlProps, SegmentedOption } from './components/SegmentedControl/SegmentedControl';
-export { CopyIpButton } from './components/CopyIpButton/CopyIpButton';
-export type { CopyIpButtonProps } from './components/CopyIpButton/CopyIpButton';
 export { Navbar } from './components/Navbar/Navbar';
 export type { NavbarProps, NavLink } from './components/Navbar/Navbar';
 export { SectionHeading } from './components/SectionHeading/SectionHeading';

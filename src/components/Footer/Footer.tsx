@@ -6,11 +6,10 @@ import './Footer.css';
 
 export interface FooterProps extends HTMLAttributes<HTMLElement> {
   links: NavLink[];
-  ip?: string;
   legal?: string;
 }
 
-export function Footer({ links, ip, legal = 'Not affiliated with Mojang or Microsoft.', className, ...rest }: FooterProps) {
+export function Footer({ links, legal = 'Not affiliated with Mojang or Microsoft.', className, ...rest }: FooterProps) {
   return (
     <footer className={cx('ds-root', 'ds-footer', className)} {...rest}>
       <div className="ds-footer__inner">
@@ -21,7 +20,6 @@ export function Footer({ links, ip, legal = 'Not affiliated with Mojang or Micro
               <a href={l.href}>{l.label}</a>
             </li>
           ))}
-          {ip && <li className="ds-footer__muted">{ip}</li>}
         </ul>
         <span className="ds-footer__legal">{legal}</span>
       </div>

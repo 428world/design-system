@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FilterTag, Tag } from './Tag';
 
 const meta = {
@@ -29,7 +29,7 @@ export const Categories: Story = {
 };
 
 export const StatusOnInk: Story = {
-  parameters: { backgrounds: { default: 'ink' } },
+  globals: { backgrounds: { value: 'ink' } },
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, color: 'white' }}>
       <Tag variant="online" size="md">Online</Tag>

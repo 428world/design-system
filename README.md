@@ -2,7 +2,7 @@
 
 # 428 Design System · Melon Slice
 
-React + TypeScript component library for the 428 technical SMP website, documented in Storybook 8.
+React + TypeScript component library for the 428 technical SMP website, documented in Storybook 11.
 
 Paper background, ink text, and `#E74161` reserved for emphasis.
 

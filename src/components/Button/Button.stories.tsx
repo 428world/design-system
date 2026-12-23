@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { Button, ButtonLink } from './Button';
 import { iconNames } from '../Icon/Icon';
 
@@ -51,7 +51,7 @@ export const AsLink: Story = {
 };
 
 export const OnInk: Story = {
-  parameters: { backgrounds: { default: 'ink' } },
+  globals: { backgrounds: { value: 'ink' } },
   render: () => (
     <div style={{ display: 'flex', gap: 12 }}>
       <Button onInk iconOnly="chevron-left" aria-label="Previous" />

@@ -22,7 +22,7 @@ export function IntroHeader() {
           <div className="ds-intro__tags">
             <Tag variant="accent" size="md">Melon slice</Tag>
             <Tag size="md">React + TS</Tag>
-            <Tag size="md">Storybook 8</Tag>
+            <Tag size="md">Storybook 11</Tag>
           </div>
         </div>
         <img className="ds-intro__cat" src={catMark} alt="" />

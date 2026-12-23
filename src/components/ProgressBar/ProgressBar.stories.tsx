@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ProgressBar } from './ProgressBar';
 
 const meta = {
@@ -16,7 +16,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const OnInk: Story = {
-  parameters: { backgrounds: { default: 'ink' } },
+  globals: { backgrounds: { value: 'ink' } },
   decorators: [(Story) => <div style={{ color: 'white' }}><Story /></div>],
 };
 

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Logo } from './Logo';
 
 const meta = {
@@ -21,7 +21,7 @@ export const WithIcon: Story = { args: { variant: 'icon' } };
 
 export const OnInk: Story = {
   args: { variant: 'icon', inverse: true },
-  parameters: { backgrounds: { default: 'ink' } },
+  globals: { backgrounds: { value: 'ink' } },
 };
 
 export const PixelWordmark: Story = { args: { variant: 'icon', wordmark: 'pixel' } };

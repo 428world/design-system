@@ -1,7 +1,10 @@
-import type { Preview } from '@storybook/react';
+import type { Preview } from '@storybook/react-vite';
 import '../src/tokens/tokens.css';
 
 const preview: Preview = {
+  initialGlobals: {
+    backgrounds: { value: 'paper' },
+  },
   parameters: {
     layout: 'padded',
     controls: {
@@ -10,16 +13,10 @@ const preview: Preview = {
       },
     },
     backgrounds: {
-      default: 'paper',
-      values: [
-        { name: 'paper', value: '#F5F3F0' },
-        { name: 'white', value: '#FFFFFF' },
-        { name: 'ink', value: '#1C1A1F' },
-      ],
-    },
-    options: {
-      storySort: {
-        order: ['Introduction', 'Foundations', 'Atoms', 'Molecules', 'Organisms'],
+      options: {
+        paper: { name: 'paper', value: '#F5F3F0' },
+        white: { name: 'white', value: '#FFFFFF' },
+        ink: { name: 'ink', value: '#1C1A1F' },
       },
     },
   },

@@ -13,3 +13,15 @@ addons.setConfig({
     colorSecondary: '#E74161',
   }),
 });
+
+// Storybook hardcodes "<page> ⋅ Storybook" as the tab title and has no option to change it
+const TAB_TITLE = '428 Design System';
+
+function brandTabTitle() {
+  if (document.title.startsWith(TAB_TITLE)) return;
+  const [page, suffix] = document.title.split(' ⋅ ');
+  document.title = suffix ? `${TAB_TITLE} ⋅ ${page}` : TAB_TITLE;
+}
+
+brandTabTitle();
+new MutationObserver(brandTabTitle).observe(document.head, { childList: true, subtree: true });

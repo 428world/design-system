@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Navbar } from './Navbar';
-import { CopyIpButton } from '../CopyIpButton/CopyIpButton';
 
 const links = [
   { label: 'Progress', href: '#progress' },
@@ -13,7 +12,7 @@ const meta = {
   title: 'Organisms/Navbar',
   component: Navbar,
   parameters: { layout: 'padded' },
-  args: { links, currentHref: '#progress', action: <CopyIpButton ip="play.428.example" /> },
+  args: { links, currentHref: '#progress' },
 } satisfies Meta<typeof Navbar>;
 
 export default meta;

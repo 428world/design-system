@@ -32,10 +32,6 @@
   text-decoration-color: var(--ds-color-accent);
 }
 
-.ds-footer__muted {
-  color: var(--ds-fg-inverse-muted);
-}
-
 .ds-footer__legal {
   font: var(--ds-text-data);
   font-size: 13px;

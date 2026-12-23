@@ -12,7 +12,7 @@ const meta = {
       { label: 'Version', value: '[1.XX]' },
       { label: 'World day', value: '[DAY]' },
     ],
-    note: 'Whitelist · request access on Discord',
+    note: 'Private server · whitelist only',
   },
   decorators: [(Story) => <div style={{ maxWidth: 380 }}><Story /></div>],
 } satisfies Meta<typeof ServerStatusCard>;

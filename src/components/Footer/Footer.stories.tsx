@@ -7,11 +7,9 @@ const meta = {
   parameters: { layout: 'fullscreen' },
   args: {
     links: [
-      { label: 'Discord', href: '#discord' },
       { label: 'Rules', href: '#rules' },
       { label: 'World map', href: '#map' },
     ],
-    ip: 'play.428.example',
   },
 } satisfies Meta<typeof Footer>;
 

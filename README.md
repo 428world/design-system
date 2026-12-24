@@ -47,10 +47,16 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | Component | Purpose |
 | --- | --- |
 | `TextField` | Label (can be hidden), helper, error, start icon, monospace option |
+| `Select` | Native dropdown with label, helper and error |
+| `Textarea` | Long text, resizable vertically |
+| `Checkbox` | Label, helper, error, optional strikethrough for checklists |
+| `RadioGroup` | Bordered options with description and extra content |
 | `SegmentedControl` | Radio-group with arrow-key navigation, inline or grid, optional icons |
 | `SectionHeading` | Eyebrow + section/hero title |
 | `StatTile` | One server metric |
 | `Timeline` | Server log |
+| `Notice` | Short message with an icon: info, danger or status |
+| `CopyButton` | Copies a text and announces the result |
 
 ### Organisms
 

@@ -1,0 +1,5 @@
+/* Keeps the visually hidden message next to the button */
+.ds-copy-button {
+  position: relative;
+  display: inline-flex;
+}

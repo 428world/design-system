@@ -1,0 +1,35 @@
+/* Label, helper, error and field look come from TextField.css */
+.ds-select {
+  position: relative;
+}
+
+.ds-select .ds-select__control {
+  display: block;
+  appearance: none;
+  /* Room for the icon */
+  padding-right: calc(var(--ds-space-4) + 24px + var(--ds-space-2));
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.ds-select .ds-select__control:disabled {
+  border-color: var(--ds-fg-muted);
+  border-style: dashed;
+  background: var(--ds-bg-disabled);
+  color: var(--ds-fg-muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.ds-select__icon {
+  position: absolute;
+  top: calc(50% - 12px);
+  right: var(--ds-space-4);
+  color: var(--ds-fg-default);
+  /* Clicks go through to the select */
+  pointer-events: none;
+}
+
+.ds-select__control:disabled + .ds-select__icon {
+  color: var(--ds-fg-muted);
+}

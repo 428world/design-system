@@ -1,0 +1,16 @@
+/* Label, helper, error and field look come from TextField.css */
+.ds-field .ds-textarea {
+  height: auto;
+  min-height: var(--ds-control-md);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.ds-field .ds-textarea:disabled {
+  border-color: var(--ds-fg-muted);
+  border-style: dashed;
+  background: var(--ds-bg-disabled);
+  color: var(--ds-fg-muted);
+  cursor: not-allowed;
+}

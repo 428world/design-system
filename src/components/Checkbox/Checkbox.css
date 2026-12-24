@@ -1,0 +1,87 @@
+/* Helper and error text come from TextField.css */
+.ds-checkbox {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 11px + 22px box + 11px = 44px touch target */
+.ds-checkbox__row {
+  display: grid;
+  grid-template-columns: 22px auto;
+  column-gap: var(--ds-space-3);
+  align-items: start;
+  justify-content: start;
+  min-width: 44px;
+  padding: 11px 0;
+  cursor: pointer;
+}
+
+.ds-checkbox__input {
+  grid-area: 1 / 1;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: var(--ds-border-width-control) solid var(--ds-border-control);
+  border-radius: 4px;
+  background: var(--ds-bg-field);
+  cursor: inherit;
+}
+
+.ds-checkbox__icon {
+  grid-area: 1 / 1;
+  margin: 3px;
+  color: var(--ds-fg-selected);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ds-checkbox__label {
+  font: 400 16px/22px var(--ds-font-body);
+  color: var(--ds-fg-default);
+  overflow-wrap: anywhere;
+}
+
+.ds-checkbox__input:focus-visible {
+  outline: 3px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-checkbox__input[aria-invalid='true'] {
+  border-color: var(--ds-fg-danger);
+  background: var(--ds-bg-danger);
+}
+
+.ds-checkbox__input:checked {
+  border-color: var(--ds-bg-selected);
+  background: var(--ds-bg-selected);
+}
+
+.ds-checkbox__input:checked + .ds-checkbox__icon {
+  visibility: visible;
+}
+
+.ds-checkbox--strike .ds-checkbox__input:checked ~ .ds-checkbox__label {
+  color: var(--ds-fg-muted);
+  text-decoration: line-through;
+}
+
+.ds-checkbox__row:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.ds-checkbox__input:disabled {
+  border-color: var(--ds-fg-muted);
+  border-style: dashed;
+  background: var(--ds-bg-disabled);
+}
+
+.ds-checkbox__input:disabled ~ * {
+  color: var(--ds-fg-muted);
+}
+
+/* Line up with the label text */
+.ds-checkbox > .ds-field__helper,
+.ds-checkbox > .ds-field__error {
+  margin-left: calc(22px + var(--ds-space-3));
+}

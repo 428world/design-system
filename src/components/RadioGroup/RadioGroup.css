@@ -1,0 +1,81 @@
+/* Group label, helper and error text come from TextField.css */
+.ds-radio {
+  border: var(--ds-border-width-control) solid var(--ds-border-control);
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-bg-field);
+}
+
+[aria-invalid='true'] > .ds-radio {
+  border-color: var(--ds-fg-danger);
+  background: var(--ds-bg-danger);
+}
+
+.ds-field > .ds-radio--checked {
+  border-color: var(--ds-color-accent);
+}
+
+/* The padding is part of the label: the whole row is the touch target */
+.ds-radio__row {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: var(--ds-space-3);
+  row-gap: var(--ds-space-1);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  cursor: pointer;
+}
+
+.ds-radio__input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: var(--ds-border-width-control) solid var(--ds-border-control);
+  border-radius: 50%;
+  background: var(--ds-bg-field);
+  cursor: inherit;
+}
+
+/* A thick border leaves the dot in the middle */
+.ds-radio__input:checked {
+  border: 7px solid var(--ds-bg-selected);
+  background: var(--ds-fg-selected);
+}
+
+.ds-radio__input:focus-visible {
+  outline: 3px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-radio__label {
+  font: 400 16px/22px var(--ds-font-body);
+  color: var(--ds-fg-default);
+  overflow-wrap: anywhere;
+}
+
+.ds-radio__description {
+  grid-column: 2;
+  font: var(--ds-text-body-sm);
+  color: var(--ds-fg-muted);
+}
+
+.ds-radio__content {
+  padding: 0 var(--ds-space-4) var(--ds-space-4) calc(var(--ds-space-4) + 22px + var(--ds-space-3));
+}
+
+.ds-radio:has(> .ds-radio__row > :disabled) {
+  border-color: var(--ds-fg-muted);
+  border-style: dashed;
+  background: var(--ds-bg-disabled);
+}
+
+.ds-radio__row:has(> :disabled) {
+  cursor: not-allowed;
+}
+
+.ds-radio__input:disabled {
+  border-color: var(--ds-fg-muted);
+}
+
+.ds-radio__input:disabled ~ .ds-radio__label {
+  color: var(--ds-fg-muted);
+}

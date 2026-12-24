@@ -10,6 +10,7 @@
   background: var(--ds-bg-danger);
 }
 
+/* .ds-field raises the specificity so the accent wins over the invalid border */
 .ds-field > .ds-radio--checked {
   border-color: var(--ds-color-accent);
 }
@@ -56,6 +57,7 @@
   grid-column: 2;
   font: var(--ds-text-body-sm);
   color: var(--ds-fg-muted);
+  overflow-wrap: anywhere;
 }
 
 .ds-radio__content {

@@ -73,14 +73,42 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 
 ## Using in an app
 
-1. Import the tokens once: `import './path/to/src/tokens/tokens.css'`.
-2. Geist Pixel comes with the tokens. For Unbounded, add the Google Fonts `<link>` from `.storybook/preview-head.html` to your `<head>`.
-3. Import components from `src/index.ts`.
+The package ships TypeScript source and has no build step, so the application needs a bundler that compiles it. It is tested with Vite and React 18.
+
+1. Add the dependency to `package.json`, pinned to a tag, and run `npm install`:
+
+   ```json
+   "@428world/design-system": "github:428world/design-system#v0.2.0"
+   ```
+
+2. TypeScript checks the library together with the application. In `tsconfig.json`, use `"moduleResolution": "Bundler"`, `"jsx": "react-jsx"`, the `DOM` library and `"types": ["vite/client"]`, which declares the image and CSS imports.
+3. Load the fonts. Geist Pixel comes with the tokens. For Unbounded, used by titles and the logo, add this to the `<head>`:
+
+   ```html
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&display=swap" />
+   ```
+
+4. Import the tokens once, at the entry point, and the components where you need them. Each component loads its own styles:
+
+   ```tsx
+   import '@428world/design-system/tokens.css';
+   import { Button, Logo } from '@428world/design-system';
+   ```
 
 Two optional attributes work on any element and everything inside it:
 
 - `data-theme="dark"`: dark colors. Light is the default; `data-theme="light"` switches a nested part back.
 - `data-density="app"`: compact application shapes. Without it, components keep the website shapes.
+
+For a dark application with compact shapes:
+
+```html
+<html lang="en" data-theme="dark" data-density="app">
+```
+
+Browsers need the Popover API for `Menu`, and `:has()` for `Dialog`, `Checkbox` and `RadioGroup`.
 
 Placeholders like `[TPS]` or `[DATE]` in stories are meant to be replaced with live data.
 

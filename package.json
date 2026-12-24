@@ -1,10 +1,27 @@
 {
   "name": "@428world/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "428 technical SMP design system (Melon Slice palette) — React components for Storybook",
   "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens/tokens.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src/index.ts",
+    "src/components",
+    "!src/components/**/*.stories.tsx",
+    "src/tokens",
+    "src/utils",
+    "src/assets/app-icon.png",
+    "src/assets/cat-mark.png",
+    "src/assets/fonts"
+  ],
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",

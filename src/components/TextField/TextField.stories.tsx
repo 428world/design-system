@@ -28,3 +28,18 @@ export const PlainText: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'Steve_428' } };
+
+export const WithIcon: Story = { args: { iconStart: 'users' } };
+
+export const Search: Story = {
+  args: {
+    type: 'search',
+    label: 'Search projects',
+    hideLabel: true,
+    iconStart: 'search',
+    placeholder: 'Search projects',
+    helperText: undefined,
+    mono: false,
+    maxLength: undefined,
+  },
+};

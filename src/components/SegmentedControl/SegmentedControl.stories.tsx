@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { SegmentedControl } from './SegmentedControl';
+import { SegmentedControl, type SegmentedOption } from './SegmentedControl';
 
 type Pose = 'full' | 'head' | 'bust';
 
@@ -34,4 +34,26 @@ export const SkinPose: Story = {
       />
     );
   },
+};
+
+const categories = [
+  { value: 'farm', label: 'Farm', icon: 'tree' },
+  { value: 'redstone', label: 'Redstone', icon: 'redstone' },
+  { value: 'building', label: 'Building', icon: 'building' },
+  { value: 'tool', label: 'Tool', icon: 'tool' },
+  { value: 'other', label: 'Something else', icon: 'more' },
+] satisfies SegmentedOption<string>[];
+
+export const WithIcons: Story = {
+  args: { label: 'Category', value: 'farm', options: categories.slice(0, 3), onChange: () => {} },
+  render: function WithIconsStory(args) {
+    const [value, setValue] = useState(args.value);
+    return <SegmentedControl {...args} value={value} onChange={setValue} />;
+  },
+};
+
+export const Grid: Story = {
+  ...WithIcons,
+  args: { ...WithIcons.args, options: categories, layout: 'grid' },
+  decorators: [(Story) => <div style={{ maxWidth: 480 }}><Story /></div>],
 };

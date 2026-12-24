@@ -65,6 +65,24 @@
   background: var(--ds-bg-ghost-hover);
 }
 
+.ds-button--danger {
+  background: var(--ds-bg-danger-solid);
+  color: var(--ds-fg-danger-solid);
+}
+
+.ds-button--danger-ghost {
+  background: transparent;
+  color: var(--ds-fg-danger);
+  box-shadow: none;
+}
+
+.ds-button--danger-ghost:hover,
+.ds-button--danger-ghost:active {
+  transform: none;
+  box-shadow: none;
+  background: var(--ds-bg-danger);
+}
+
 /* Inverse (on ink surfaces) */
 .ds-button--on-ink {
   border-color: var(--ds-border-inverse-control);

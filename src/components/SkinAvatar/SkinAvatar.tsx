@@ -6,7 +6,7 @@ export interface SkinAvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, '
   /** Minecraft nick. Shown on hover, focus or tap, and used as the accessible name. */
   nick: string;
   /** Size in px. Default 28. */
-  size?: 28 | 36;
+  size?: 24 | 28 | 32 | 36;
   /** Face image. Defaults to mc-heads.net, which receives the nick. */
   src?: string;
 }

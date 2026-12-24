@@ -23,6 +23,10 @@
 }
 
 .ds-segmented__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
   height: calc(var(--ds-control-md) - 2 * var(--ds-border-width-control));
   padding: 0 var(--ds-space-4);
   border: 0;
@@ -45,4 +49,33 @@
 .ds-segmented__option:focus-visible {
   outline: 3px solid var(--ds-focus-ring);
   outline-offset: -6px;
+}
+
+.ds-segmented__option svg {
+  flex: none;
+}
+
+/* Grid layout: separate buttons */
+.ds-segmented--grid {
+  display: flex;
+}
+
+.ds-segmented--grid .ds-segmented__group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: var(--ds-space-2);
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.ds-segmented--grid .ds-segmented__option {
+  height: auto;
+  min-height: var(--ds-control-md);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-border-width-control) solid var(--ds-border-control);
+  border-radius: var(--ds-radius-control);
+  line-height: 1.2;
+  white-space: normal;
 }

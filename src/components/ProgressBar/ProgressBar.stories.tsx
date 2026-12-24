@@ -21,3 +21,7 @@ export const OnInk: Story = {
 };
 
 export const OnPaper: Story = { args: { tone: 'accent' } };
+
+export const ThemeText: Story = { args: { tone: 'ink' } };
+
+export const HiddenText: Story = { args: { tone: 'ink', hideText: true } };

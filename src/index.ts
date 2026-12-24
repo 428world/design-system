@@ -34,3 +34,7 @@ export { ProfileCard, profileBackgrounds } from './components/ProfileCard/Profil
 export type { ProfileCardProps, ProfileBackground, ProfileStat } from './components/ProfileCard/ProfileCard';
 export { SkinAvatar } from './components/SkinAvatar/SkinAvatar';
 export type { SkinAvatarProps } from './components/SkinAvatar/SkinAvatar';
+export { Notice } from './components/Notice/Notice';
+export type { NoticeProps, NoticeTone } from './components/Notice/Notice';
+export { CopyButton } from './components/CopyButton/CopyButton';
+export type { CopyButtonProps } from './components/CopyButton/CopyButton';

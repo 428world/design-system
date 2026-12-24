@@ -26,6 +26,13 @@ export const OnInk: Story = {
 
 export const PixelWordmark: Story = { args: { variant: 'icon', wordmark: 'pixel' } };
 
+export const WithProduct: Story = { args: { variant: 'icon', size: 28, product: 'Projects' } };
+
+export const WithProductOnInk: Story = {
+  args: { variant: 'icon', size: 28, product: 'Projects', inverse: true },
+  globals: { backgrounds: { value: 'ink' } },
+};
+
 export const IconOnlySizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: 24 }}>

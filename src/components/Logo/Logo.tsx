@@ -15,19 +15,22 @@ export interface LogoProps extends HTMLAttributes<HTMLSpanElement> {
   wordmark?: 'display' | 'pixel';
   /** Use on ink surfaces: white wordmark. Forces the icon variant for the cat. */
   inverse?: boolean;
+  /** Product name next to the wordmark, e.g. "Studio". Ignored by `icon-only`. */
+  product?: string;
   /** Wordmark font size in px; the image scales with it. */
   size?: number;
 }
 
-export function Logo({ variant = 'icon', wordmark = 'display', inverse = false, size = 28, className, style, ...rest }: LogoProps) {
+export function Logo({ variant = 'icon', wordmark = 'display', inverse = false, product, size = 28, className, style, ...rest }: LogoProps) {
   // The black cat disappears on ink, so inverse always uses the app icon.
   const resolved = inverse && variant === 'mark' ? 'icon' : variant;
+  const productName = resolved === 'icon-only' ? undefined : product;
   return (
     <span
       className={cx('ds-root', 'ds-logo', inverse && 'ds-logo--inverse', className)}
       style={{ ['--ds-logo-size' as string]: `${size}px`, ...style }}
       role="img"
-      aria-label="428"
+      aria-label={productName ? `428 ${productName}` : '428'}
       {...rest}
     >
       {resolved === 'mark' ? (
@@ -42,6 +45,11 @@ export function Logo({ variant = 'icon', wordmark = 'display', inverse = false, 
       {resolved !== 'icon-only' && (
         <span className={cx('ds-logo__word', wordmark === 'pixel' && 'ds-logo__word--pixel')} aria-hidden="true">
           428
+        </span>
+      )}
+      {productName && (
+        <span className="ds-logo__product" aria-hidden="true">
+          {productName}
         </span>
       )}
     </span>

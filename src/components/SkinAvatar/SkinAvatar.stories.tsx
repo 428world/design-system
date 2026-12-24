@@ -11,7 +11,7 @@ const meta = {
   component: SkinAvatar,
   // Always pass a local face here: stories must not hit the network.
   args: { nick: 'Player A', src: faceA, size: 36 },
-  argTypes: { size: { control: 'inline-radio', options: [28, 36] } },
+  argTypes: { size: { control: 'inline-radio', options: [24, 28, 32, 36] } },
   // Room for the nick, which shows above the face.
   decorators: [
     (Story) => (
@@ -28,6 +28,16 @@ type Story = StoryObj<typeof meta>;
 export const Medium: Story = {};
 
 export const Small: Story = { args: { size: 28 } };
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12 }}>
+      {([24, 28, 32, 36] as const).map((size) => (
+        <SkinAvatar key={size} nick="Player A" src={faceA} size={size} />
+      ))}
+    </div>
+  ),
+};
 
 export const Group: Story = {
   render: () => (

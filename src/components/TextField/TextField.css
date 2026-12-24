@@ -11,6 +11,20 @@
   color: var(--ds-fg-default);
 }
 
+.ds-field__control {
+  position: relative;
+  display: flex;
+}
+
+.ds-field__icon {
+  position: absolute;
+  top: 50%;
+  left: var(--ds-space-4);
+  transform: translateY(-50%);
+  color: var(--ds-fg-muted);
+  pointer-events: none;
+}
+
 .ds-field__input {
   height: var(--ds-control-md);
   padding: 0 var(--ds-space-4);
@@ -24,6 +38,16 @@
 
 .ds-field__input--mono {
   font-family: var(--ds-font-mono);
+}
+
+/* App density only, so the website keeps its current mono fields */
+[data-density='app'] .ds-field__input--mono {
+  letter-spacing: 0.04em;
+}
+
+.ds-field__input--with-icon {
+  /* Start inset + 16px icon + gap */
+  padding-left: calc(var(--ds-space-4) + 16px + var(--ds-space-2));
 }
 
 .ds-field__input::placeholder {

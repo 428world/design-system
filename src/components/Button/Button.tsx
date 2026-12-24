@@ -4,7 +4,7 @@ import { Icon, type IconName } from '../Icon/Icon';
 import { cx } from '../../utils/cx';
 import './Button.css';
 
-export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost' | 'danger' | 'danger-ghost';
 export type ButtonSize = 'md' | 'sm';
 
 interface BaseProps {
@@ -13,6 +13,8 @@ interface BaseProps {
    * `accent`: #E74161 — the single most important action on a screen.
    * `secondary`: white with border.
    * `ghost`: no fill, no shadow.
+   * `danger`: solid danger fill, for confirming a destructive action.
+   * `danger-ghost`: danger text without fill, for offering one. Not meant for ink surfaces.
    */
   variant?: ButtonVariant;
   size?: ButtonSize;

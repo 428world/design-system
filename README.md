@@ -35,23 +35,23 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | Component | Purpose |
 | --- | --- |
 | `Icon` | Pixelarticons set, filled, at 12, 16, 24 or 48px (block, redstone, pin, clock, users…) |
-| `Logo` | Cat + “428” wordmark (Unbounded or Geist Pixel), icon variant, icon-only |
-| `Button` / `ButtonLink` | primary, accent, secondary, ghost · md/sm · icon-only · on-ink |
-| `Tag` / `FilterTag` | Categories, online / WIP status, filter rows |
-| `ProgressBar` | Project progress with accessible `progressbar` role |
-| `SkinAvatar` | Minecraft skin face, shows the nick on hover (mc-heads.net by default, or your own `src`) |
+| `Logo` | Cat + “428” wordmark (Unbounded or Geist Pixel), icon variant, icon-only, optional product name |
+| `Button` / `ButtonLink` | primary, accent, secondary, ghost, danger, danger-ghost · md/sm · icon-only · on-ink |
+| `Tag` / `FilterTag` | Categories, online / WIP status, filter rows · optional icon and count |
+| `ProgressBar` | Project progress with accessible `progressbar` role, optional text |
+| `SkinAvatar` | Minecraft skin face at 24, 28, 32 or 36px, shows the nick on hover (mc-heads.net by default, or your own `src`) |
 | `Card` | Base surface: light or ink, optional hard shadow |
 
 ### Molecules
 
 | Component | Purpose |
 | --- | --- |
-| `TextField` | Label, helper, error, monospace option |
+| `TextField` | Label (can be hidden), helper, error, start icon, monospace option |
 | `Select` | Native dropdown with label, helper and error |
 | `Textarea` | Long text, resizable vertically |
 | `Checkbox` | Label, helper, error, optional strikethrough for checklists |
 | `RadioGroup` | Bordered options with description and extra content |
-| `SegmentedControl` | Radio-group with arrow-key navigation |
+| `SegmentedControl` | Radio-group with arrow-key navigation, inline or grid, optional icons |
 | `SectionHeading` | Eyebrow + section/hero title |
 | `StatTile` | One server metric |
 | `Timeline` | Server log |

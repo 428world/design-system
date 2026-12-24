@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { Icon, type IconName } from '../Icon/Icon';
 import { cx } from '../../utils/cx';
 import './Tag.css';
 
@@ -12,14 +13,17 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
    */
   variant?: TagVariant;
   size?: 'sm' | 'md';
+  /** 12px icon shown before the text. */
+  icon?: IconName;
   children: ReactNode;
 }
 
-export function Tag({ variant = 'outline', size = 'sm', className, children, ...rest }: TagProps) {
+export function Tag({ variant = 'outline', size = 'sm', icon, className, children, ...rest }: TagProps) {
   const hasDot = variant === 'online' || variant === 'wip';
   return (
     <span className={cx('ds-root', 'ds-tag', `ds-tag--${variant}`, size === 'md' && 'ds-tag--md', className)} {...rest}>
       {hasDot && <span className="ds-tag__dot" aria-hidden="true" />}
+      {icon && <Icon name={icon} size={12} />}
       {children}
     </span>
   );
@@ -28,11 +32,15 @@ export function Tag({ variant = 'outline', size = 'sm', className, children, ...
 export interface FilterTagProps extends Omit<HTMLAttributes<HTMLButtonElement>, 'onChange'> {
   selected?: boolean;
   onSelect?: () => void;
+  /** 12px icon shown before the text. */
+  icon?: IconName;
+  /** Number of results, shown after the text: "Redstone · 2". */
+  count?: number;
   children: ReactNode;
 }
 
 /** Clickable tag for filter rows (e.g. project categories). */
-export function FilterTag({ selected = false, onSelect, className, children, ...rest }: FilterTagProps) {
+export function FilterTag({ selected = false, onSelect, icon, count, className, children, ...rest }: FilterTagProps) {
   return (
     <button
       type="button"
@@ -41,7 +49,9 @@ export function FilterTag({ selected = false, onSelect, className, children, ...
       className={cx('ds-root', 'ds-tag', 'ds-tag--md', selected ? 'ds-tag--ink' : 'ds-tag--outline', className)}
       {...rest}
     >
+      {icon && <Icon name={icon} size={12} />}
       {children}
+      {count !== undefined && ` · ${count}`}
     </button>
   );
 }

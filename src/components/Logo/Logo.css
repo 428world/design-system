@@ -39,3 +39,16 @@
   font-weight: 400;
   letter-spacing: 0;
 }
+
+.ds-logo__product {
+  font: var(--ds-text-label);
+  font-size: 11px;
+  letter-spacing: var(--ds-tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ds-fg-muted);
+}
+
+.ds-logo--inverse .ds-logo__product {
+  color: var(--ds-fg-inverse-muted);
+}

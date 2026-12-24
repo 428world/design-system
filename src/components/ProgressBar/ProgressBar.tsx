@@ -11,7 +11,9 @@ export interface ProgressBarProps extends HTMLAttributes<HTMLDivElement> {
   startText?: ReactNode;
   /** Right meta text under the bar (coordinates, ETA…). */
   endText?: ReactNode;
-  /** `wip` (yellow, on ink), `accent` or `ink`. */
+  /** Hide the text under the bar. The accessible name and value stay. */
+  hideText?: boolean;
+  /** `wip` (yellow, on ink), `accent` or `ink` (the theme's text color: ink in light, white in dark). */
   tone?: 'wip' | 'accent' | 'ink';
 }
 
@@ -21,7 +23,7 @@ const toneColor = {
   ink: 'var(--ds-fg-default)',
 };
 
-export function ProgressBar({ value, label, startText, endText, tone = 'wip', className, style, ...rest }: ProgressBarProps) {
+export function ProgressBar({ value, label, startText, endText, hideText = false, tone = 'wip', className, style, ...rest }: ProgressBarProps) {
   const pct = Math.max(0, Math.min(100, value));
   return (
     <div
@@ -32,10 +34,12 @@ export function ProgressBar({ value, label, startText, endText, tone = 'wip', cl
       <div className="ds-progress__track" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
         <div className="ds-progress__fill" style={{ width: `${pct}%` }} />
       </div>
-      <div className="ds-progress__meta">
-        <span>{startText ?? `Progress ${pct} %`}</span>
-        {endText && <span>{endText}</span>}
-      </div>
+      {!hideText && (
+        <div className="ds-progress__meta">
+          <span>{startText ?? `Progress ${pct} %`}</span>
+          {endText && <span>{endText}</span>}
+        </div>
+      )}
     </div>
   );
 }

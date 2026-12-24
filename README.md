@@ -47,6 +47,10 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | Component | Purpose |
 | --- | --- |
 | `TextField` | Label, helper, error, monospace option |
+| `Select` | Native dropdown with label, helper and error |
+| `Textarea` | Long text, resizable vertically |
+| `Checkbox` | Label, helper, error, optional strikethrough for checklists |
+| `RadioGroup` | Bordered options with description and extra content |
 | `SegmentedControl` | Radio-group with arrow-key navigation |
 | `SectionHeading` | Eyebrow + section/hero title |
 | `StatTile` | One server metric |

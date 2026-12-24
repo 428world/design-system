@@ -5,7 +5,7 @@
   gap: var(--ds-space-2);
   height: var(--ds-control-md);
   padding: 0 var(--ds-space-5);
-  border: var(--ds-border-width) solid var(--ds-border-default);
+  border: var(--ds-border-width-control) solid var(--ds-border-control);
   border-radius: var(--ds-radius-control);
   font: 400 16px/1 var(--ds-font-body);
   text-decoration: none;
@@ -34,23 +34,27 @@
 
 /* Variants */
 .ds-button--primary {
-  background: var(--ds-color-ink);
-  color: var(--ds-color-white);
+  background: var(--ds-bg-selected);
+  color: var(--ds-fg-selected);
 }
 
 .ds-button--accent {
   background: var(--ds-color-accent);
-  color: var(--ds-color-ink);
+  color: var(--ds-fg-on-accent);
+}
+
+.ds-button--accent:hover {
+  background: var(--ds-bg-accent-hover);
 }
 
 .ds-button--secondary {
-  background: var(--ds-color-white);
-  color: var(--ds-color-ink);
+  background: var(--ds-bg-surface);
+  color: var(--ds-fg-default);
 }
 
 .ds-button--ghost {
   background: transparent;
-  color: var(--ds-color-ink);
+  color: var(--ds-fg-default);
   box-shadow: none;
 }
 
@@ -58,18 +62,18 @@
 .ds-button--ghost:active {
   transform: none;
   box-shadow: none;
-  background: var(--ds-color-white);
+  background: var(--ds-bg-ghost-hover);
 }
 
 /* Inverse (on ink surfaces) */
 .ds-button--on-ink {
-  border-color: var(--ds-color-white);
+  border-color: var(--ds-border-inverse-control);
   box-shadow: none;
 }
 
 .ds-button--on-ink.ds-button--primary {
-  background: var(--ds-color-ink);
-  color: var(--ds-color-white);
+  background: var(--ds-bg-inverse);
+  color: var(--ds-fg-inverse);
 }
 
 .ds-button--on-ink:hover,
@@ -101,7 +105,7 @@
 .ds-button:disabled,
 .ds-button[aria-disabled='true'] {
   cursor: not-allowed;
-  background: var(--ds-color-accent-100);
+  background: var(--ds-bg-disabled);
   color: var(--ds-fg-muted);
   border-style: dashed;
   border-color: var(--ds-fg-muted);

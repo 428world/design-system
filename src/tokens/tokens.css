@@ -1,6 +1,7 @@
 /*
  * 428 Design System — Melon Slice palette.
  * Paper background, ink text, and #E74161 reserved for emphasis only.
+ * Mirrored in tokens.ts — keep both files in sync.
  */
 
 /* Geist Pixel Square (OFL-1.1). It only ships weight 400. */
@@ -31,18 +32,6 @@
   /* Color — status (only on ink surfaces) */
   --ds-color-online: #3ddc84;
   --ds-color-wip: #ffc94d;
-
-  /* Semantic aliases */
-  --ds-bg-page: var(--ds-color-paper);
-  --ds-bg-surface: var(--ds-color-white);
-  --ds-bg-inverse: var(--ds-color-ink);
-  --ds-bg-inverse-raised: var(--ds-color-ink-800);
-  --ds-fg-default: var(--ds-color-ink);
-  --ds-fg-muted: var(--ds-color-text-muted);
-  --ds-fg-inverse: var(--ds-color-white);
-  --ds-fg-inverse-muted: var(--ds-color-text-on-ink-muted);
-  --ds-border-default: var(--ds-color-ink);
-  --ds-focus-ring: var(--ds-color-accent);
 
   /* Typography */
   --ds-font-display: 'Unbounded', 'Arial Black', sans-serif;
@@ -80,13 +69,10 @@
   --ds-radius-card: 20px;
   --ds-radius-panel: 28px;
 
-  /* Borders & shadows */
+  /* Borders */
   --ds-border-width: 3px;
+  --ds-border-width-control: 3px;
   --ds-border-width-divider: 2px;
-  --ds-shadow-rest: 4px 4px 0 var(--ds-color-ink);
-  --ds-shadow-raised: 6px 6px 0 var(--ds-color-ink);
-  --ds-shadow-pressed: 1px 1px 0 var(--ds-color-ink);
-  --ds-shadow-on-ink: 8px 8px 0 var(--ds-color-graphite);
 
   /* Motion */
   --ds-duration-fast: 80ms;
@@ -96,6 +82,112 @@
   /* Control sizes (touch targets >= 44px) */
   --ds-control-sm: 44px;
   --ds-control-md: 52px;
+}
+
+/*
+ * Semantic colors and shadows. Light is the default; set data-theme on any
+ * element to switch it and everything inside it.
+ */
+:root,
+[data-theme='light'] {
+  --ds-bg-page: var(--ds-color-paper);
+  --ds-bg-surface: var(--ds-color-white);
+  --ds-bg-hover: var(--ds-color-paper);
+  --ds-bg-ghost-hover: var(--ds-color-white);
+  --ds-bg-field: var(--ds-color-white);
+  --ds-bg-slot: var(--ds-color-slot);
+  --ds-bg-disabled: var(--ds-color-accent-100);
+  --ds-bg-selected: var(--ds-color-ink);
+  --ds-bg-danger: var(--ds-color-accent-100);
+  --ds-bg-danger-solid: var(--ds-color-accent-600);
+  --ds-bg-accent-hover: var(--ds-color-accent);
+  --ds-bg-overlay: rgba(28, 26, 31, 0.55);
+  --ds-fg-default: var(--ds-color-ink);
+  --ds-fg-muted: var(--ds-color-text-muted);
+  --ds-fg-selected: var(--ds-color-white);
+  --ds-fg-danger: var(--ds-color-accent-600);
+  --ds-fg-danger-solid: var(--ds-color-white);
+  --ds-fg-on-accent: var(--ds-color-ink);
+  --ds-border-default: var(--ds-color-ink);
+  --ds-border-control: var(--ds-color-ink);
+  --ds-focus-ring: var(--ds-color-accent);
+
+  /* Ink surfaces: they stay dark in both themes, only their borders change */
+  --ds-bg-inverse: var(--ds-color-ink);
+  --ds-bg-inverse-raised: var(--ds-color-ink-800);
+  --ds-fg-inverse: var(--ds-color-white);
+  --ds-fg-inverse-muted: var(--ds-color-text-on-ink-muted);
+  --ds-border-inverse: var(--ds-color-white);
+  --ds-border-inverse-control: var(--ds-color-white);
+
+  /* Hard shadows */
+  --ds-shadow-rest: 4px 4px 0 var(--ds-color-ink);
+  --ds-shadow-raised: 6px 6px 0 var(--ds-color-ink);
+  --ds-shadow-pressed: 1px 1px 0 var(--ds-color-ink);
+  --ds-shadow-panel: 8px 8px 0 var(--ds-color-ink);
+  --ds-shadow-on-ink: 8px 8px 0 var(--ds-color-graphite);
+  --ds-shadow-danger: 4px 4px 0 var(--ds-color-accent-600);
+
+  /* The black cat needs a light background; the app icon replaces it in dark */
+  --ds-logo-mark-display: block;
+  --ds-logo-mark-dark-display: none;
+}
+
+[data-theme='dark'] {
+  --ds-bg-page: #141217;
+  --ds-bg-surface: var(--ds-color-ink);
+  --ds-bg-hover: var(--ds-color-ink-800);
+  --ds-bg-ghost-hover: var(--ds-color-ink-800);
+  --ds-bg-field: #141217;
+  --ds-bg-slot: var(--ds-color-ink-800);
+  --ds-bg-disabled: var(--ds-color-ink-800);
+  --ds-bg-selected: var(--ds-color-white);
+  --ds-bg-danger: #3a2430;
+  --ds-bg-accent-hover: #f28aa0;
+  --ds-bg-overlay: rgba(8, 7, 10, 0.72);
+  --ds-fg-default: var(--ds-color-white);
+  --ds-fg-muted: var(--ds-color-text-on-ink-muted);
+  --ds-fg-selected: var(--ds-color-ink);
+  --ds-fg-danger: #f28aa0;
+  --ds-border-default: var(--ds-color-graphite);
+  --ds-border-control: var(--ds-color-text-muted);
+  --ds-border-inverse: var(--ds-color-graphite);
+  --ds-border-inverse-control: var(--ds-color-text-muted);
+
+  --ds-shadow-rest: none;
+  --ds-shadow-raised: none;
+  --ds-shadow-pressed: none;
+  --ds-shadow-panel: none;
+  --ds-shadow-on-ink: none;
+  --ds-shadow-danger: none;
+
+  --ds-logo-mark-display: none;
+  --ds-logo-mark-dark-display: block;
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Inherited text and the page behind it must follow a nested theme too */
+:where([data-theme]) {
+  background-color: var(--ds-bg-page);
+  color: var(--ds-fg-default);
+}
+
+/* Compact shapes for applications. Off-scale radii use min() with the panel radius to follow it. */
+[data-density='app'] {
+  --ds-radius-chip: 6px;
+  --ds-radius-control: 6px;
+  --ds-radius-card: 6px;
+  --ds-radius-panel: 6px;
+  --ds-border-width: 3px;
+  --ds-border-width-control: 2px;
+  --ds-border-width-divider: 2px;
+  --ds-control-sm: 44px;
+  --ds-control-md: 48px;
 }
 
 @media (prefers-reduced-motion: reduce) {

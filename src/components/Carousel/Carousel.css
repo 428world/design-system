@@ -30,8 +30,8 @@
 
 .ds-carousel__viewport {
   overflow: hidden;
-  border: var(--ds-border-width) solid var(--ds-color-white);
-  border-radius: 24px;
+  border: var(--ds-border-width) solid var(--ds-border-inverse);
+  border-radius: min(24px, var(--ds-radius-panel));
 }
 
 .ds-carousel__viewport:focus-visible {
@@ -85,18 +85,18 @@
 
 .ds-carousel__title {
   padding: 12px 16px;
-  border: var(--ds-border-width) solid var(--ds-color-ink);
-  border-radius: 14px;
-  background: var(--ds-color-white);
-  color: var(--ds-color-ink);
+  border: var(--ds-border-width) solid var(--ds-border-default);
+  border-radius: min(14px, var(--ds-radius-panel));
+  background: var(--ds-bg-surface);
+  color: var(--ds-fg-default);
   font: 400 20px/1.2 var(--ds-font-body);
 }
 
 .ds-carousel__meta {
   padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--ds-color-ink);
-  color: var(--ds-color-white);
+  border-radius: min(8px, var(--ds-radius-panel));
+  background: var(--ds-bg-inverse);
+  color: var(--ds-fg-inverse);
   font: var(--ds-text-data);
   font-size: 13px;
 }
@@ -131,6 +131,6 @@
 }
 
 .ds-carousel__dot:focus-visible {
-  outline: 3px solid var(--ds-color-white);
+  outline: 3px solid var(--ds-fg-inverse);
   outline-offset: 3px;
 }

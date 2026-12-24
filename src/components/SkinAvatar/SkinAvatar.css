@@ -22,10 +22,10 @@
   left: 50%;
   z-index: 1;
   padding: 4px var(--ds-space-2);
-  border: 2px solid var(--ds-color-ink);
+  border: 2px solid var(--ds-border-default);
   border-radius: var(--ds-radius-chip);
-  background: var(--ds-color-white);
-  color: var(--ds-color-ink);
+  background: var(--ds-bg-surface);
+  color: var(--ds-fg-default);
   font: var(--ds-text-label);
   white-space: nowrap;
   pointer-events: none;

@@ -30,12 +30,12 @@
 .ds-project__media {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: var(--ds-color-slot);
+  background: var(--ds-bg-slot);
   border-bottom: var(--ds-border-width) solid var(--ds-border-default);
 }
 
 .ds-card--ink .ds-project__media {
-  background: var(--ds-color-ink-800);
+  background: var(--ds-bg-inverse-raised);
   border-bottom: 0;
 }
 
@@ -108,7 +108,11 @@
   justify-content: space-between;
   gap: var(--ds-space-3);
   padding-top: var(--ds-space-3);
-  border-top: var(--ds-border-width-divider) solid currentColor;
+  border-top: var(--ds-border-width-divider) solid var(--ds-border-default);
   font: var(--ds-text-data);
   font-size: 13px;
+}
+
+.ds-card--ink .ds-project__meta {
+  border-color: var(--ds-border-inverse);
 }

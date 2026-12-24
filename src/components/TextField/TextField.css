@@ -14,9 +14,9 @@
 .ds-field__input {
   height: var(--ds-control-md);
   padding: 0 var(--ds-space-4);
-  border: var(--ds-border-width) solid var(--ds-border-default);
+  border: var(--ds-border-width-control) solid var(--ds-border-control);
   border-radius: var(--ds-radius-control);
-  background: var(--ds-color-white);
+  background: var(--ds-bg-field);
   color: var(--ds-fg-default);
   font: 400 16px/1 var(--ds-font-body);
   width: 100%;
@@ -36,9 +36,9 @@
 }
 
 .ds-field__input[aria-invalid='true'] {
-  border-color: var(--ds-color-accent-600);
-  background: var(--ds-color-accent-100);
-  box-shadow: 4px 4px 0 var(--ds-color-accent-600);
+  border-color: var(--ds-fg-danger);
+  background: var(--ds-bg-danger);
+  box-shadow: var(--ds-shadow-danger);
 }
 
 .ds-field__helper {
@@ -56,6 +56,6 @@
 }
 
 .ds-field__error svg {
-  color: var(--ds-color-accent-600);
+  color: var(--ds-fg-danger);
   flex: none;
 }

@@ -12,7 +12,7 @@
 }
 
 .ds-logo__mark {
-  display: block;
+  display: var(--ds-logo-mark-display);
   height: 1.3em;
   width: auto;
 }
@@ -21,6 +21,10 @@
   display: block;
   width: 1.55em;
   height: 1.55em;
+}
+
+.ds-logo__icon--dark {
+  display: var(--ds-logo-mark-dark-display);
 }
 
 .ds-logo__word {

@@ -81,7 +81,7 @@ The package ships TypeScript source and has no build step, so the application ne
    "@428world/design-system": "github:428world/design-system#v0.2.0"
    ```
 
-2. TypeScript checks the library together with the application. In `tsconfig.json`, use `"moduleResolution": "Bundler"`, `"jsx": "react-jsx"`, the `DOM` library and `"types": ["vite/client"]`, which declares the image and CSS imports.
+2. TypeScript checks the library together with the application. In `tsconfig.json`, use `"moduleResolution": "Bundler"`, `"jsx": "react-jsx"`, the `DOM` library and `"types": ["vite/client"]`, which declares the image and CSS imports. `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess` are not supported: they report errors inside the library.
 3. Load the fonts. Geist Pixel comes with the tokens. For Unbounded, used by titles and the logo, add this to the `<head>`:
 
    ```html

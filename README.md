@@ -57,6 +57,7 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | `Timeline` | Server log |
 | `Notice` | Short message with an icon: info, danger or status |
 | `CopyButton` | Copies a text and announces the result |
+| `Menu` | Button that opens a list of actions, with icons, separators, disabled and danger items |
 
 ### Organisms
 
@@ -68,6 +69,7 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | `ServerStatusCard` | Live status panel |
 | `ProfileCard` | Shareable member card for the profile generator |
 | `ProjectCard` | Project feed card, completed or in progress |
+| `Dialog` | Modal with title, scrollable content and optional footer · 560, 640 or 980px |
 
 ## Using in an app
 

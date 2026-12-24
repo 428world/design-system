@@ -46,3 +46,7 @@ export { Notice } from './components/Notice/Notice';
 export type { NoticeProps, NoticeTone } from './components/Notice/Notice';
 export { CopyButton } from './components/CopyButton/CopyButton';
 export type { CopyButtonProps } from './components/CopyButton/CopyButton';
+export { Menu } from './components/Menu/Menu';
+export type { MenuProps, MenuItem } from './components/Menu/Menu';
+export { Dialog } from './components/Dialog/Dialog';
+export type { DialogProps } from './components/Dialog/Dialog';

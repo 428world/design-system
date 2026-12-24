@@ -31,8 +31,8 @@ export const Sizes: Story = {
 export const Colors: Story = {
   render: ({ name, size }) => (
     <div style={{ display: 'flex', gap: 32 }}>
-      {['ink', 'text-muted', 'accent'].map((color) => (
-        <span key={color} style={{ color: `var(--ds-color-${color})` }}>
+      {['fg-default', 'fg-muted', 'color-accent'].map((color) => (
+        <span key={color} style={{ color: `var(--ds-${color})` }}>
           <Icon name={name} size={size} />
         </span>
       ))}

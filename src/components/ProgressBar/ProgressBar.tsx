@@ -18,7 +18,7 @@ export interface ProgressBarProps extends HTMLAttributes<HTMLDivElement> {
 const toneColor = {
   wip: 'var(--ds-color-wip)',
   accent: 'var(--ds-color-accent)',
-  ink: 'var(--ds-color-ink)',
+  ink: 'var(--ds-fg-default)',
 };
 
 export function ProgressBar({ value, label, startText, endText, tone = 'wip', className, style, ...rest }: ProgressBarProps) {

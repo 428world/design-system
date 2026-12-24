@@ -69,6 +69,11 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 2. Geist Pixel comes with the tokens. For Unbounded, add the Google Fonts `<link>` from `.storybook/preview-head.html` to your `<head>`.
 3. Import components from `src/index.ts`.
 
+Two optional attributes work on any element and everything inside it:
+
+- `data-theme="dark"`: dark colors. Light is the default; `data-theme="light"` switches a nested part back.
+- `data-density="app"`: compact application shapes. Without it, components keep the website shapes.
+
 Placeholders like `[TPS]` or `[DATE]` in stories are meant to be replaced with live data.
 
 ## Third-party assets

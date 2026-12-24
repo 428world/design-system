@@ -6,7 +6,7 @@ import './Logo.css';
 
 export interface LogoProps extends HTMLAttributes<HTMLSpanElement> {
   /**
-   * `mark`: black cat + wordmark (on paper, white or accent).
+   * `mark`: black cat + wordmark (on paper, white or accent). The dark theme shows the app icon instead.
    * `icon`: app icon + wordmark (works on ink).
    * `icon-only`: app icon alone (nav, favicon, avatars).
    */
@@ -31,7 +31,11 @@ export function Logo({ variant = 'icon', wordmark = 'display', inverse = false, 
       {...rest}
     >
       {resolved === 'mark' ? (
-        <img className="ds-logo__mark" src={catMark} alt="" />
+        // CSS shows one of the two, depending on the theme
+        <>
+          <img className="ds-logo__mark" src={catMark} alt="" />
+          <img className="ds-logo__icon ds-logo__icon--dark" src={appIcon} alt="" />
+        </>
       ) : (
         <img className="ds-logo__icon" src={appIcon} alt="" />
       )}

@@ -4,7 +4,7 @@
   gap: var(--ds-space-1);
   min-width: 0;
   padding: 14px 16px;
-  border-radius: 14px;
+  border-radius: min(14px, var(--ds-radius-panel));
   background: var(--ds-bg-inverse-raised);
   color: var(--ds-fg-inverse);
 }

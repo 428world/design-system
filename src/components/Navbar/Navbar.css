@@ -37,7 +37,7 @@
 
 .ds-navbar__link:hover {
   text-decoration: underline;
-  text-decoration-color: var(--ds-color-ink);
+  text-decoration-color: var(--ds-fg-default);
 }
 
 .ds-navbar__link[aria-current='page'] {

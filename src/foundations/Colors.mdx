@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Swatches } from './Swatches';
+import { Swatches, ThemeColors } from './Swatches';
 
 <Meta title="Foundations/Colors" />
 
@@ -8,7 +8,16 @@ import { Swatches } from './Swatches';
 **Melon Slice** palette: warm neutrals for almost everything and `#E74161` as the only accent.
 
 - Text on paper or white: always **Ink** (`#1C1A1F`).
-- Text on pink: **Ink** (5.3:1 contrast). White on pink stays below 4.5:1, so use it only for headings of 24 px or larger.
+- Text on dark surfaces: **White** (`#FFFFFF`).
+- Text on pink: **Ink** (4.4:1 contrast, just under the 4.5:1 of WCAG AA for small text). White on pink has less (3.9:1), so use it only for headings of 24 px or larger.
 - Labels on ink: **Muted on ink** (`#B8B2BF`).
 
 <Swatches />
+
+## Themes
+
+Components read semantic tokens, which change with the theme. Light is the default. Set `data-theme="dark"` on any element to switch it and everything inside it; `data-theme="light"` switches a nested part back. An element with `data-theme` also gets the page background and text color of its theme.
+
+The accent and the focus ring are the same in both themes. The dark theme has no hard shadows. Ink surfaces, such as the footer and the ink card, stay dark in both.
+
+<ThemeColors />

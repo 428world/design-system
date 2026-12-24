@@ -15,7 +15,7 @@
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
-  border: var(--ds-border-width) solid var(--ds-border-default);
+  border: var(--ds-border-width-control) solid var(--ds-border-control);
   border-radius: var(--ds-radius-control);
   /* Scroll horizontally instead of overflowing on narrow screens */
   overflow-x: auto;
@@ -23,10 +23,10 @@
 }
 
 .ds-segmented__option {
-  height: 46px;
+  height: calc(var(--ds-control-md) - 2 * var(--ds-border-width-control));
   padding: 0 var(--ds-space-4);
   border: 0;
-  background: var(--ds-color-white);
+  background: var(--ds-bg-surface);
   color: var(--ds-fg-default);
   font: 400 15px/1 var(--ds-font-body);
   white-space: nowrap;
@@ -34,12 +34,12 @@
 }
 
 .ds-segmented__option + .ds-segmented__option {
-  border-left: var(--ds-border-width) solid var(--ds-border-default);
+  border-left: var(--ds-border-width-control) solid var(--ds-border-control);
 }
 
 .ds-segmented__option[aria-checked='true'] {
-  background: var(--ds-color-ink);
-  color: var(--ds-color-white);
+  background: var(--ds-bg-selected);
+  color: var(--ds-fg-selected);
 }
 
 .ds-segmented__option:focus-visible {

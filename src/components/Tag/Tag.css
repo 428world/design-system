@@ -18,10 +18,11 @@
 }
 
 .ds-tag--ink {
-  background: var(--ds-color-ink);
-  color: var(--ds-color-white);
+  background: var(--ds-bg-selected);
+  color: var(--ds-fg-selected);
 }
 
+/* Always white: it stands out on ink surfaces, which stay dark in both themes */
 .ds-tag--white {
   background: var(--ds-color-white);
   color: var(--ds-color-ink);
@@ -29,7 +30,7 @@
 
 .ds-tag--accent {
   background: var(--ds-color-accent);
-  color: var(--ds-color-ink);
+  color: var(--ds-fg-on-accent);
 }
 
 .ds-tag--outline {
@@ -41,7 +42,7 @@
 /* Status tags are meant for ink surfaces only */
 .ds-tag--online,
 .ds-tag--wip {
-  background: var(--ds-color-ink-800);
+  background: var(--ds-bg-inverse-raised);
 }
 
 .ds-tag--online {

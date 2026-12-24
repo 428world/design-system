@@ -3,9 +3,9 @@
   flex-wrap: wrap;
   gap: var(--ds-space-6);
   padding: 36px;
-  border: var(--ds-border-width) solid var(--ds-color-ink);
+  border: var(--ds-border-width) solid var(--ds-border-default);
   border-radius: var(--ds-radius-panel);
-  box-shadow: 8px 8px 0 var(--ds-color-ink);
+  box-shadow: var(--ds-shadow-panel);
   background: var(--ds-profile-bg);
   color: var(--ds-profile-fg);
 }
@@ -33,12 +33,16 @@
   align-items: center;
   justify-content: center;
   border: var(--ds-border-width) dashed currentColor;
-  border-radius: 16px;
+  border-radius: min(16px, var(--ds-radius-panel));
   font: var(--ds-text-label);
   text-align: center;
 }
 
+/* The background is the member's choice and ignores the theme, so the content on it must too */
 .ds-profile__info {
+  --ds-fg-default: currentColor;
+  --ds-bg-selected: var(--ds-color-ink);
+  --ds-fg-selected: var(--ds-color-white);
   flex: 1 1 260px;
   min-width: 0;
   display: flex;

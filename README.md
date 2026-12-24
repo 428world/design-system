@@ -51,6 +51,8 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | `SectionHeading` | Eyebrow + section/hero title |
 | `StatTile` | One server metric |
 | `Timeline` | Server log |
+| `Notice` | Short message with an icon: info, danger or status |
+| `CopyButton` | Copies a text and announces the result |
 
 ### Organisms
 

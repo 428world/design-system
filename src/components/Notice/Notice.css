@@ -1,0 +1,47 @@
+.ds-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3);
+  border-radius: var(--ds-radius-chip);
+  font: var(--ds-text-body-sm);
+}
+
+/* Centers the 16px icon on the first 21px line, on a whole pixel to keep it sharp */
+.ds-notice__icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.ds-notice__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tones */
+.ds-notice--info {
+  background: var(--ds-bg-hover);
+  color: var(--ds-fg-default);
+}
+
+.ds-notice--info .ds-notice__icon {
+  color: var(--ds-fg-muted);
+}
+
+.ds-notice--danger {
+  background: var(--ds-bg-danger);
+  color: var(--ds-fg-default);
+}
+
+.ds-notice--danger .ds-notice__icon {
+  color: var(--ds-fg-danger);
+}
+
+.ds-notice--status {
+  background: var(--ds-bg-inverse);
+  color: var(--ds-fg-inverse);
+}
+
+.ds-notice--status .ds-notice__icon {
+  color: var(--ds-color-online);
+}

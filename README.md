@@ -17,15 +17,7 @@ The package ships TypeScript source and has no build step, so the application ne
    ```
 
 2. TypeScript checks the library together with the application. In `tsconfig.json`, use `"moduleResolution": "Bundler"`, `"jsx": "react-jsx"`, the `DOM` library and `"types": ["vite/client"]`, which declares the image and CSS imports. `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess` are not supported: they report errors inside the library.
-3. Load the fonts. Geist Pixel comes with the tokens. For Unbounded, used by titles and the logo, add this to the `<head>`:
-
-   ```html
-   <link rel="preconnect" href="https://fonts.googleapis.com" />
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&display=swap" />
-   ```
-
-4. Import the tokens once, at the entry point, and the components where you need them. Each component loads its own styles:
+3. Import the tokens once, at the entry point, and the components where you need them. Each component loads its own styles, and the fonts come with the tokens:
 
    ```tsx
    import '@428world/design-system/tokens.css';
@@ -106,7 +98,7 @@ npm run typecheck
 ### Structure
 
 ```
-.storybook/            Storybook config (Unbounded in preview-head.html, backgrounds paper/white/ink)
+.storybook/            Storybook config (backgrounds paper/white/ink, theme and density toolbar)
 src/tokens/tokens.css  CSS custom properties: colors, type, spacing, radii, shadows, motion
 src/tokens/tokens.ts   Same tokens as JS values
 src/foundations/       MDX docs: Introduction, Colors, Typography, Spacing, Icons
@@ -130,6 +122,7 @@ Releases go to npm only from GitHub Actions (`.github/workflows/release.yml`). `
 ## Third-party assets
 
 - Geist Pixel Square, OFL-1.1: `src/assets/fonts/GeistPixel-LICENSE.txt`
+- Unbounded, OFL-1.1: `src/assets/fonts/Unbounded-LICENSE.txt`
 - Pixelarticons, MIT: `src/components/Icon/pixelarticons-LICENSE.txt`
 
 ## License

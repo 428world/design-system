@@ -13,6 +13,15 @@
   font-display: swap;
 }
 
+/* Unbounded (OFL-1.1), Latin subset. Variable font: one file has every weight. */
+@font-face {
+  font-family: 'Unbounded';
+  src: url('../assets/fonts/Unbounded-Latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Color — base */
   --ds-color-paper: #f5f3f0;

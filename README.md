@@ -2,33 +2,48 @@
 
 # 428 Design System · Melon Slice
 
-React + TypeScript component library for the 428 technical SMP website, documented in Storybook 11.
+React + TypeScript component library for the 428 technical SMP website, documented in [Storybook](https://ds.428.world).
 
 Paper background, ink text, and `#E74161` reserved for emphasis.
 
-## Getting started
+## Installation
 
-```bash
-npm install
-npm run storybook        # http://localhost:6006
-npm run build-storybook  # static build in storybook-static/
-npm run typecheck
+The package ships TypeScript source and has no build step, so the application needs a bundler that compiles it. It is tested with Vite and React 18.
+
+1. Install the package from npm:
+
+   ```bash
+   npm install --save-exact @428world/design-system
+   ```
+
+2. TypeScript checks the library together with the application. In `tsconfig.json`, use `"moduleResolution": "Bundler"`, `"jsx": "react-jsx"`, the `DOM` library and `"types": ["vite/client"]`, which declares the image and CSS imports. `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess` are not supported: they report errors inside the library.
+3. Import the tokens once, at the entry point, and the components where you need them. Each component loads its own styles, and the fonts come with the tokens:
+
+   ```tsx
+   import '@428world/design-system/tokens.css';
+   import { Button, Logo } from '@428world/design-system';
+   ```
+
+## Theme and density
+
+Two optional attributes work on any element and everything inside it:
+
+- `data-theme="dark"`: dark colors. Light is the default; `data-theme="light"` switches a nested part back.
+- `data-density="app"`: compact application shapes. Without it, components keep the website shapes.
+
+For a dark application with compact shapes:
+
+```html
+<html lang="en" data-theme="dark" data-density="app">
 ```
 
-## Structure
+## Browser support
 
-```
-.storybook/            Storybook config (Unbounded in preview-head.html, backgrounds paper/white/ink)
-src/tokens/tokens.css  CSS custom properties: colors, type, spacing, radii, shadows, motion
-src/tokens/tokens.ts   Same tokens as JS values
-src/foundations/       MDX docs: Introduction, Colors, Typography, Spacing, Icons
-src/components/        One folder per component: .tsx + .css + .stories.tsx
-src/index.ts           Public exports
-```
+Browsers need the Popover API for `Menu`, and `:has()` for `Dialog`, `Checkbox` and `RadioGroup`.
 
 ## Components
 
-Storybook groups them with atomic design. A component only uses pieces from its own level or below. Full pages belong in the app, not here.
+See them live, with their props, in [Storybook](https://ds.428.world).
 
 ### Atoms
 
@@ -71,48 +86,31 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 | `ProjectCard` | Project feed card, completed or in progress |
 | `Dialog` | Modal with title, scrollable content and optional footer · 560, 640 or 980px |
 
-## Using in an app
+## Development
 
-The package ships TypeScript source and has no build step, so the application needs a bundler that compiles it. It is tested with Vite and React 18.
-
-1. Install the package from npm:
-
-   ```bash
-   npm install --save-exact @428world/design-system
-   ```
-
-2. TypeScript checks the library together with the application. In `tsconfig.json`, use `"moduleResolution": "Bundler"`, `"jsx": "react-jsx"`, the `DOM` library and `"types": ["vite/client"]`, which declares the image and CSS imports. `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess` are not supported: they report errors inside the library.
-3. Load the fonts. Geist Pixel comes with the tokens. For Unbounded, used by titles and the logo, add this to the `<head>`:
-
-   ```html
-   <link rel="preconnect" href="https://fonts.googleapis.com" />
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&display=swap" />
-   ```
-
-4. Import the tokens once, at the entry point, and the components where you need them. Each component loads its own styles:
-
-   ```tsx
-   import '@428world/design-system/tokens.css';
-   import { Button, Logo } from '@428world/design-system';
-   ```
-
-Two optional attributes work on any element and everything inside it:
-
-- `data-theme="dark"`: dark colors. Light is the default; `data-theme="light"` switches a nested part back.
-- `data-density="app"`: compact application shapes. Without it, components keep the website shapes.
-
-For a dark application with compact shapes:
-
-```html
-<html lang="en" data-theme="dark" data-density="app">
+```bash
+npm install
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static build in storybook-static/
+npm run typecheck
 ```
 
-Browsers need the Popover API for `Menu`, and `:has()` for `Dialog`, `Checkbox` and `RadioGroup`.
+### Structure
+
+```
+.storybook/            Storybook config (backgrounds paper/white/ink, theme and density toolbar)
+src/tokens/tokens.css  CSS custom properties: colors, type, spacing, radii, shadows, motion
+src/tokens/tokens.ts   Same tokens as JS values
+src/foundations/       MDX docs: Introduction, Colors, Typography, Spacing, Icons
+src/components/        One folder per component: .tsx + .css + .stories.tsx
+src/index.ts           Public exports
+```
+
+Components follow atomic design. Each one only uses pieces from its own level or below. Full pages belong in the app, not here.
 
 Placeholders like `[TPS]` or `[DATE]` in stories are meant to be replaced with live data.
 
-## Releasing
+### Releasing
 
 Releases go to npm only from GitHub Actions (`.github/workflows/release.yml`). `"private": true` stays in `package.json` so that `npm publish` fails on a local machine; the workflow removes it in its own checkout.
 
@@ -124,6 +122,7 @@ Releases go to npm only from GitHub Actions (`.github/workflows/release.yml`). `
 ## Third-party assets
 
 - Geist Pixel Square, OFL-1.1: `src/assets/fonts/GeistPixel-LICENSE.txt`
+- Unbounded, OFL-1.1: `src/assets/fonts/Unbounded-LICENSE.txt`
 - Pixelarticons, MIT: `src/components/Icon/pixelarticons-LICENSE.txt`
 
 ## License

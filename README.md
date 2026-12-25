@@ -75,10 +75,10 @@ Storybook groups them with atomic design. A component only uses pieces from its 
 
 The package ships TypeScript source and has no build step, so the application needs a bundler that compiles it. It is tested with Vite and React 18.
 
-1. Add the dependency to `package.json`, pinned to a tag, and run `npm install`:
+1. Install the package from npm:
 
-   ```json
-   "@428world/design-system": "github:428world/design-system#v0.2.0"
+   ```bash
+   npm install --save-exact @428world/design-system
    ```
 
 2. TypeScript checks the library together with the application. In `tsconfig.json`, use `"moduleResolution": "Bundler"`, `"jsx": "react-jsx"`, the `DOM` library and `"types": ["vite/client"]`, which declares the image and CSS imports. `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess` are not supported: they report errors inside the library.
@@ -111,6 +111,15 @@ For a dark application with compact shapes:
 Browsers need the Popover API for `Menu`, and `:has()` for `Dialog`, `Checkbox` and `RadioGroup`.
 
 Placeholders like `[TPS]` or `[DATE]` in stories are meant to be replaced with live data.
+
+## Releasing
+
+Releases go to npm only from GitHub Actions (`.github/workflows/release.yml`). `"private": true` stays in `package.json` so that `npm publish` fails on a local machine; the workflow removes it in its own checkout.
+
+1. Run **Actions > Bump the version** on `main` and choose `patch`, `minor` or `major`. It opens a pull request.
+2. Merge the pull request. This publishes nothing.
+3. Run **Actions > Release** on `main`. It stages the version on npm and creates the tag and the GitHub release. Only maintainers and admins can run it.
+4. Approve the version with 2FA on npmjs.com, under Staged Packages. Nobody can install it before that.
 
 ## Third-party assets
 

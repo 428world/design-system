@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "description": "428 technical SMP design system (Melon Slice palette) — React components for Storybook",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/428world/design-system.git"
+  },
   "main": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",

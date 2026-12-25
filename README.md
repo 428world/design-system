@@ -93,6 +93,7 @@ npm install
 npm run storybook        # http://localhost:6006
 npm run build-storybook  # static build in storybook-static/
 npm run typecheck
+npm run test:package     # installs the packed library in a small app and builds it
 ```
 
 ### Structure
@@ -104,6 +105,7 @@ src/tokens/tokens.ts   Same tokens as JS values
 src/foundations/       MDX docs: Introduction, Colors, Typography, Spacing, Icons
 src/components/        One folder per component: .tsx + .css + .stories.tsx
 src/index.ts           Public exports
+test/package/          Small app that checks the package as npm ships it
 ```
 
 Components follow atomic design. Each one only uses pieces from its own level or below. Full pages belong in the app, not here.

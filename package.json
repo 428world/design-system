@@ -30,7 +30,8 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:package": "bash test/package/run.sh"
   },
   "peerDependencies": {
     "react": ">=18",

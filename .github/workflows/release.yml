@@ -58,8 +58,6 @@ jobs:
       # Nobody can install the version until a maintainer approves it with 2FA on npmjs.com.
       - name: Stage on npm
         env:
-          # Only for the first release: a trusted publisher needs an existing package.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           # An earlier attempt may have staged this commit, and somebody approved it since.

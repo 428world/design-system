@@ -1,6 +1,6 @@
 {
   "name": "@428world/design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "428 technical SMP design system (Melon Slice palette) — React components for Storybook",

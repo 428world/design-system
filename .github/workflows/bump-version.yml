@@ -1,0 +1,61 @@
+name: Bump the version
+
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: Part of the version to raise
+        required: true
+        type: choice
+        options: [patch, minor, major]
+
+permissions: {}
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    defaults:
+      run:
+        shell: bash # Also stops when a command inside a pipe fails.
+    steps:
+      - name: Stop unless this was started on main
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Run this workflow on main, not on $GITHUB_REF_NAME."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # The check below needs the tags.
+          persist-credentials: false
+      - name: Raise the version
+        id: bump
+        env:
+          PART: ${{ inputs.part }}
+        run: |
+          current=$(jq -r .version package.json)
+          if ! git rev-parse -q --verify "refs/tags/v$current" > /dev/null; then
+            echo "::error::$current is not released yet, so it needs no bump. Run Release."
+            exit 1
+          fi
+          npm version "$PART" --no-git-tag-version --ignore-scripts
+          echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          branch="chore/release-$VERSION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "chore: release v$VERSION" -- package.json package-lock.json
+          gh auth setup-git
+          # Replaces a branch that an earlier, failed run left behind.
+          git push --force origin "$branch"
+          gh pr create --base main --head "$branch" --title "chore: release v$VERSION" \
+            --body "Merging this publishes nothing. After the merge, run **Actions > Release** on \`main\`."

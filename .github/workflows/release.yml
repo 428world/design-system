@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+# One release at a time, and never stop one halfway.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  # Never install dependencies here: this job can stage versions on npm.
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write # Creates the tag and the GitHub release.
+      id-token: write # npm trusted publishing and provenance.
+    defaults:
+      run:
+        shell: bash # Also stops when a command inside a pipe fails.
+    steps:
+      - name: Stop unless a maintainer started this on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Run this workflow on main, not on $GITHUB_REF_NAME."
+            exit 1
+          fi
+          # .permission says "write" for maintainers, so read .role_name.
+          role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_TRIGGERING_ACTOR/permission" --jq .role_name)
+          if [[ "$role" != admin && "$role" != maintain ]]; then
+            echo "::error::Only maintainers and admins can release."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # The check below needs the tags.
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24 # Staged publishing needs npm 11.15.0 or later.
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Check the version
+        id: version
+        run: |
+          version=$(jq -r .version package.json)
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "::error::v$version is already released. Run Bump the version first."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      # Nobody can install the version until a maintainer approves it with 2FA on npmjs.com.
+      - name: Stage on npm
+        env:
+          # Only for the first release: a trusted publisher needs an existing package.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # An earlier attempt may have staged this commit, and somebody approved it since.
+          published=$(npm view "@428world/design-system@$VERSION" gitHead 2> /dev/null || true)
+          if [[ "$published" == "$GITHUB_SHA" ]]; then
+            echo "$VERSION is already on npm."
+            exit 0
+          fi
+          # "private" blocks publishing from a local machine.
+          npm pkg delete private
+          npm stage publish --access public --provenance --ignore-scripts
+      - name: Create the GitHub release
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+      - name: Say what is left to do
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: echo "$VERSION is **not public yet**. Approve it with 2FA on npmjs.com, under Staged Packages." >> "$GITHUB_STEP_SUMMARY"

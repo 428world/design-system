@@ -23,6 +23,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Check that package.json is safe to publish
+        run: |
+          if ! jq -e '.private == true' package.json > /dev/null; then
+            echo '::error::Keep "private": true in package.json. It blocks publishing from a local machine.'
+            exit 1
+          fi
+          # npm runs these on the machine of whoever installs the package.
+          if jq -e '.scripts // {} | has("preinstall", "install", "postinstall", "prepare", "prepublish")' package.json | grep -q true; then
+            echo "::error::package.json must not have install scripts."
+            exit 1
+          fi
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm run build-storybook

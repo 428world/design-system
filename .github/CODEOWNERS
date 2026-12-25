@@ -1,0 +1,3 @@
+# These files decide what is published to npm and how, so the other owner reviews every change.
+/.github/ @mipgc @skuzow
+/package.json @mipgc @skuzow

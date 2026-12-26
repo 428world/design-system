@@ -8,7 +8,7 @@ const meta = {
   component: Tag,
   args: { children: 'Farm', variant: 'outline', size: 'sm' },
   argTypes: {
-    variant: { control: 'select', options: ['ink', 'white', 'accent', 'outline', 'online', 'wip'] },
+    variant: { control: 'select', options: ['ink', 'white', 'accent', 'outline', 'online', 'wip', 'owner'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     icon: { control: 'select', options: [undefined, ...iconNames] },
   },
@@ -36,6 +36,21 @@ export const WithIcon: Story = {
       <Tag icon="check" variant="ink">Completed</Tag>
       <Tag icon="tree">Farm</Tag>
       <Tag icon="redstone" variant="accent" size="md">Redstone</Tag>
+    </div>
+  ),
+};
+
+/** Member roles in both themes, whatever the toolbar says. */
+export const Roles: Story = {
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+      {(['light', 'dark'] as const).map((theme) => (
+        <div key={theme} data-theme={theme} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, padding: 24 }}>
+          <Tag variant="owner" icon="crown">Owner</Tag>
+          <Tag variant="accent">Staff</Tag>
+          <Tag variant="outline">Member</Tag>
+        </div>
+      ))}
     </div>
   ),
 };

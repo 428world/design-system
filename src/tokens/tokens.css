@@ -38,7 +38,7 @@
   --ds-color-accent-100: #fce3e9;
   --ds-color-accent-600: #c42d4c;
 
-  /* Color — status (only on ink surfaces) */
+  /* Color — status (only on ink surfaces, except the light owner tag) */
   --ds-color-online: #3ddc84;
   --ds-color-wip: #ffc94d;
 
@@ -111,12 +111,14 @@
   --ds-bg-danger-solid: var(--ds-color-accent-600);
   --ds-bg-accent-hover: var(--ds-color-accent);
   --ds-bg-overlay: rgba(28, 26, 31, 0.55);
+  --ds-bg-owner: var(--ds-color-wip);
   --ds-fg-default: var(--ds-color-ink);
   --ds-fg-muted: var(--ds-color-text-muted);
   --ds-fg-selected: var(--ds-color-white);
   --ds-fg-danger: var(--ds-color-accent-600);
   --ds-fg-danger-solid: var(--ds-color-white);
   --ds-fg-on-accent: var(--ds-color-ink);
+  --ds-fg-owner: var(--ds-color-ink);
   --ds-border-default: var(--ds-color-ink);
   --ds-border-control: var(--ds-color-ink);
   --ds-focus-ring: var(--ds-color-accent);
@@ -154,10 +156,12 @@
   --ds-bg-danger: #3a2430;
   --ds-bg-accent-hover: #f28aa0;
   --ds-bg-overlay: rgba(8, 7, 10, 0.72);
+  --ds-bg-owner: var(--ds-color-ink);
   --ds-fg-default: var(--ds-color-white);
   --ds-fg-muted: var(--ds-color-text-on-ink-muted);
   --ds-fg-selected: var(--ds-color-ink);
   --ds-fg-danger: #f28aa0;
+  --ds-fg-owner: var(--ds-color-wip);
   --ds-border-default: var(--ds-color-graphite);
   --ds-border-control: var(--ds-color-text-muted);
   --ds-border-inverse: var(--ds-color-graphite);

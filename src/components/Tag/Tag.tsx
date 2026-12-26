@@ -3,13 +3,14 @@ import { Icon, type IconName } from '../Icon/Icon';
 import { cx } from '../../utils/cx';
 import './Tag.css';
 
-export type TagVariant = 'ink' | 'white' | 'accent' | 'outline' | 'online' | 'wip';
+export type TagVariant = 'ink' | 'white' | 'accent' | 'outline' | 'online' | 'wip' | 'owner';
 
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
   /**
    * `ink` / `white` / `outline`: categories and states.
    * `accent`: highlighted category (e.g. Redstone). Use sparingly.
    * `online` / `wip`: server and project status — ink surfaces only.
+   * `owner`: Owner role, follows the theme. Use it with `icon="crown"`.
    */
   variant?: TagVariant;
   size?: 'sm' | 'md';

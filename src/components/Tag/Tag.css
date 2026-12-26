@@ -39,6 +39,12 @@
   color: inherit;
 }
 
+.ds-tag--owner {
+  background: var(--ds-bg-owner);
+  border-color: currentColor;
+  color: var(--ds-fg-owner);
+}
+
 /* Status tags are meant for ink surfaces only */
 .ds-tag--online,
 .ds-tag--wip {

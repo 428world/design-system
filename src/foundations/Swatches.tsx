@@ -70,6 +70,7 @@ const roles: Array<{ role: string; token: string; key: keyof (typeof themes)[The
   { role: 'Muted text, placeholders', token: '--ds-fg-muted', key: 'fgMuted' },
   { role: 'Container border, dividers', token: '--ds-border-default', key: 'borderDefault' },
   { role: 'Control border', token: '--ds-border-control', key: 'borderControl' },
+  { role: 'Outline tag border', token: '--ds-border-tag', key: 'borderTag' },
   { role: 'Container border on ink', token: '--ds-border-inverse', key: 'borderInverse' },
   { role: 'Control border on ink', token: '--ds-border-inverse-control', key: 'borderInverseControl' },
   { role: 'Danger text', token: '--ds-fg-danger', key: 'fgDanger' },

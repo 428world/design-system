@@ -121,6 +121,7 @@
   --ds-fg-owner: var(--ds-color-ink);
   --ds-border-default: var(--ds-color-ink);
   --ds-border-control: var(--ds-color-ink);
+  --ds-border-tag: currentColor; /* Follows the text, so it also works on ink surfaces */
   --ds-focus-ring: var(--ds-color-accent);
 
   /* Ink surfaces: they stay dark in both themes, only their borders change */
@@ -164,6 +165,7 @@
   --ds-fg-owner: var(--ds-color-wip);
   --ds-border-default: var(--ds-color-graphite);
   --ds-border-control: var(--ds-color-text-muted);
+  --ds-border-tag: var(--ds-color-text-muted);
   --ds-border-inverse: var(--ds-color-graphite);
   --ds-border-inverse-control: var(--ds-color-text-muted);
 

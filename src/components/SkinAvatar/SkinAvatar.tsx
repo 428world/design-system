@@ -7,8 +7,8 @@ export interface SkinAvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, '
   nick: string;
   /** Size in px. Default 28. */
   size?: 24 | 28 | 32 | 36;
-  /** Face image. Defaults to mc-heads.net, which receives the nick. */
-  src?: string;
+  /** Face image. The library never requests one from an external service. */
+  src: string;
 }
 
 /** Minecraft skin face that reveals the player's nick. */
@@ -17,7 +17,7 @@ export function SkinAvatar({ nick, size = 28, src, className, ...rest }: SkinAva
     <span className={cx('ds-root', 'ds-skin', className)} role="img" aria-label={nick} tabIndex={0} {...rest}>
       <img
         className="ds-skin__face"
-        src={src ?? `https://mc-heads.net/avatar/${encodeURIComponent(nick)}/64`}
+        src={src}
         alt=""
         width={size}
         height={size}

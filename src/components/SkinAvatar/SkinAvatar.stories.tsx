@@ -9,7 +9,7 @@ import faceE from '../../assets/faces/face-E.png';
 const meta = {
   title: 'Atoms/SkinAvatar',
   component: SkinAvatar,
-  // Always pass a local face here: stories must not hit the network.
+  // Use a local face here: stories must not hit the network.
   args: { nick: 'Player A', src: faceA, size: 36 },
   argTypes: { size: { control: 'inline-radio', options: [24, 28, 32, 36] } },
   // Room for the nick, which shows above the face.

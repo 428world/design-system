@@ -201,3 +201,27 @@ export const WithMenu: Story = {
   },
   parameters: { docs: { description: { story: 'The menu is not clipped by the dialog, and Esc closes only the menu.' } } },
 };
+
+const phone = (theme: 'light' | 'dark') => ({ theme, density: 'app', viewport: { value: 'phone' } });
+
+export const SheetForm: Story = {
+  ...Form,
+  globals: phone('light'),
+  parameters: {
+    docs: {
+      description: {
+        story: 'With the app density, a bottom sheet below 768px. The footer is the same: the sheet puts the main action first.',
+      },
+    },
+  },
+};
+
+export const SheetFormDark: Story = { ...SheetForm, globals: phone('dark') };
+
+export const SheetDeleteConfirmation: Story = { ...DeleteConfirmation, globals: phone('light') };
+
+export const SheetDeleteConfirmationDark: Story = { ...DeleteConfirmation, globals: phone('dark') };
+
+export const SheetLongContent: Story = { ...LongContent, globals: phone('light') };
+
+export const SheetLongContentDark: Story = { ...LongContent, globals: phone('dark') };

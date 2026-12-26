@@ -1,7 +1,8 @@
-import { useEffect, useId, useLayoutEffect, useRef } from 'react';
+import { Children, Fragment, isValidElement, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import type { DialogHTMLAttributes, ReactNode } from 'react';
 import { Button } from '../Button/Button';
 import { cx } from '../../utils/cx';
+import { useSheet } from '../../utils/useSheet';
 import './Dialog.css';
 
 /** Open dialogs, the topmost last: only that one answers to Esc. */
@@ -20,11 +21,24 @@ export interface DialogProps
   closeLabel: string;
   /** Maximum width in px. Narrow screens use the available width. */
   width?: 560 | 640 | 980;
-  /** Actions, aligned to the end. */
+  /**
+   * Actions, aligned to the end, with the main one last. A bottom sheet stacks them with the main one first:
+   * pass them directly or in one fragment, because the actions inside another component keep their order.
+   */
   footer?: ReactNode;
 }
 
-/** Modal over the page. Its content stays mounted while it is closed. */
+/** Reversed in the DOM and not with CSS, so the Tab key follows the order on the screen. */
+function footerActions(footer: ReactNode, reversed: boolean) {
+  const isFragment = isValidElement<{ children?: ReactNode }>(footer) && footer.type === Fragment;
+  const actions = Children.toArray(isFragment ? footer.props.children : footer);
+  return reversed ? actions.reverse() : actions;
+}
+
+/**
+ * Modal over the page. Its content stays mounted while it is closed.
+ * With the app density, it is a bottom sheet on screens narrower than 768px.
+ */
 export function Dialog({
   open,
   onClose,
@@ -41,6 +55,7 @@ export function Dialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
+  const sheet = useSheet(dialogRef, open);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -88,7 +103,7 @@ export function Dialog({
       tabIndex={-1}
       {...rest}
       ref={dialogRef}
-      className={cx('ds-root', 'ds-dialog', className)}
+      className={cx('ds-root', 'ds-dialog', sheet && 'ds-sheet', className)}
       style={{ width, ...style }}
       // Close requests other than Esc, like the Android back gesture. File inputs also send a cancel event that bubbles.
       onCancel={(e) => {
@@ -107,10 +122,10 @@ export function Dialog({
         <h2 id={titleId} className="ds-dialog__title">
           {title}
         </h2>
-        <Button variant="secondary" size="sm" iconOnly="x" aria-label={closeLabel} onClick={onClose} />
+        <Button variant={sheet ? 'ghost' : 'secondary'} size="sm" iconOnly="x" aria-label={closeLabel} onClick={onClose} />
       </div>
       <div ref={contentRef} className="ds-dialog__content">{children}</div>
-      {footer && <div className="ds-dialog__footer">{footer}</div>}
+      {footer && <div className="ds-dialog__footer">{footerActions(footer, sheet)}</div>}
     </dialog>
   );
 }

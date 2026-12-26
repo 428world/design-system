@@ -67,3 +67,40 @@
   margin: var(--ds-space-2) 0;
   background: var(--ds-border-default);
 }
+
+/* Action sheet */
+.ds-menu-sheet[open] {
+  padding-bottom: 20px;
+}
+
+.ds-menu-sheet__title {
+  flex: none;
+  margin: 0;
+  padding: 14px 20px 10px;
+  color: var(--ds-fg-muted);
+  font: 400 13px/1.3 var(--ds-font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ds-menu-sheet__items {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ds-menu-sheet .ds-menu__item {
+  min-height: 52px;
+  padding: var(--ds-space-2) 20px;
+}
+
+.ds-menu-sheet .ds-menu__separator {
+  margin: 6px 0;
+}
+
+.ds-menu-sheet__cancel {
+  flex: none;
+  padding: 10px 20px 0;
+}

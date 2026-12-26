@@ -1,0 +1,43 @@
+/* Bottom sheet, the shape of Dialog and Menu when useSheet says so. [open] also makes it win over their own styles. */
+:root:has(.ds-sheet[open]) {
+  overflow: hidden;
+}
+
+.ds-sheet[open] {
+  /* The page color of a ghost button does not show on a surface */
+  --ds-bg-ghost-hover: var(--ds-bg-hover);
+
+  display: flex;
+  flex-direction: column;
+  /* Both, to win over an inline width */
+  min-width: 100%;
+  max-width: 100%;
+  max-height: 92%;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--ds-border-width) solid var(--ds-border-default);
+  border-radius: var(--ds-radius-card) var(--ds-radius-card) 0 0;
+  background: var(--ds-bg-surface);
+  color: var(--ds-fg-default);
+}
+
+/* Decorative handle */
+.ds-sheet::before {
+  content: '';
+  flex: none;
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--ds-border-control);
+}
+
+.ds-sheet:focus {
+  outline: none;
+}
+
+.ds-sheet::backdrop {
+  background: var(--ds-bg-overlay);
+}

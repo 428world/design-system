@@ -67,13 +67,10 @@ export function Dialog({
     if (!open || !content) return;
     const observer = new ResizeObserver(() => {
       content.tabIndex = content.scrollHeight > content.clientHeight ? 0 : -1;
-      // Some mobile browsers, like Brave on iOS, shrink the page for the keyboard and leave the field out of view
-      const field = document.activeElement;
-      if (sheet && field && field !== content && content.contains(field)) field.scrollIntoView({ block: 'nearest' });
     });
     observer.observe(content);
     return () => observer.disconnect();
-  }, [open, sheet]);
+  }, [open]);
 
   // A layout effect cleans up before an unmounted dialog leaves the page, while close() can still return the focus
   useLayoutEffect(() => {

@@ -70,3 +70,16 @@ export const NearTheEdges: Story = {
     </div>
   ),
 };
+
+const phone = (theme: 'light' | 'dark') => ({ theme, density: 'app', viewport: { value: 'phone' } });
+
+export const ActionSheet: Story = {
+  ...WithDangerItem,
+  args: { sheetTitle: 'Project actions', cancelLabel: 'Cancel' },
+  globals: phone('light'),
+  parameters: {
+    docs: { description: { story: 'With the app density, an action sheet below 768px. Tapping outside closes it.' } },
+  },
+};
+
+export const ActionSheetDark: Story = { ...ActionSheet, globals: phone('dark') };

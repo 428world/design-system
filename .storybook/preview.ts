@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
+import { MINIMAL_VIEWPORTS } from 'storybook/viewport';
 import '../src/tokens/tokens.css';
 
 // A decorator would miss the MDX pages, so follow the toolbar through the channel.
@@ -55,6 +56,12 @@ const preview: Preview = {
     controls: {
       matchers: {
         color: /(background|color)$/i,
+      },
+    },
+    viewport: {
+      options: {
+        ...MINIMAL_VIEWPORTS,
+        phone: { name: 'Phone (390 × 844)', styles: { width: '390px', height: '844px' }, type: 'mobile' },
       },
     },
     backgrounds: {

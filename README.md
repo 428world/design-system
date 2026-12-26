@@ -29,7 +29,7 @@ The package ships TypeScript source and has no build step, so the application ne
 Two optional attributes work on any element and everything inside it:
 
 - `data-theme="dark"`: dark colors. Light is the default; `data-theme="light"` switches a nested part back.
-- `data-density="app"`: compact application shapes. Without it, components keep the website shapes.
+- `data-density="app"`: compact application shapes. Without it, components keep the website shapes. On screens narrower than 768px, it also turns `Dialog` into a bottom sheet and `Menu` into an action sheet.
 
 For a dark application with compact shapes:
 
@@ -72,7 +72,7 @@ See them live, with their props, in [Storybook](https://ds.428.world).
 | `Timeline` | Server log |
 | `Notice` | Short message with an icon: info, danger or status |
 | `CopyButton` | Copies a text and announces the result |
-| `Menu` | Button that opens a list of actions, with icons, separators, disabled and danger items |
+| `Menu` | Button that opens a list of actions, with icons, separators, disabled and danger items · action sheet on narrow screens with the app density |
 
 ### Organisms
 
@@ -84,7 +84,7 @@ See them live, with their props, in [Storybook](https://ds.428.world).
 | `ServerStatusCard` | Live status panel |
 | `ProfileCard` | Shareable member card for the profile generator |
 | `ProjectCard` | Project feed card, completed or in progress |
-| `Dialog` | Modal with title, scrollable content and optional footer · 560, 640 or 980px |
+| `Dialog` | Modal with title, scrollable content and optional footer · 560, 640 or 980px · bottom sheet on narrow screens with the app density |
 
 ## Development
 

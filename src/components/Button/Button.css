@@ -30,6 +30,8 @@
 .ds-button:focus-visible {
   outline: 3px solid var(--ds-focus-ring);
   outline-offset: 3px;
+  /* The hard shadow would cover the gap and touch the ring */
+  box-shadow: none;
 }
 
 /* Variants */

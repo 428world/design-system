@@ -54,7 +54,7 @@ See them live, with their props, in [Storybook](https://ds.428.world).
 | `Button` / `ButtonLink` | primary, accent, secondary, ghost, danger, danger-ghost · md/sm · icon-only · on-ink |
 | `Tag` / `FilterTag` | Categories, online / WIP status, filter rows · optional icon and count |
 | `ProgressBar` | Project progress with accessible `progressbar` role, optional text |
-| `SkinAvatar` | Minecraft skin face at 24, 28, 32 or 36px, shows the nick on hover (mc-heads.net by default, or your own `src`) |
+| `SkinAvatar` | Minecraft skin face at 24, 28, 32 or 36px, shows the nick on hover · needs your own `src` |
 | `Card` | Base surface: light or ink, optional hard shadow |
 
 ### Molecules

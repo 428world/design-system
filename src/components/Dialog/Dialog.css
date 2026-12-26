@@ -94,6 +94,8 @@
 
 .ds-sheet .ds-dialog__content {
   padding: 18px 20px;
+  /* Containing the scroll would leave the footer out of reach behind the iOS keyboard */
+  overscroll-behavior: auto;
 }
 
 .ds-sheet .ds-dialog__footer {

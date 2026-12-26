@@ -98,11 +98,6 @@
   overscroll-behavior: auto;
 }
 
-/* Room for the focus ring when a field scrolls into view */
-.ds-sheet .ds-dialog__content :focus {
-  scroll-margin-block: var(--ds-space-2);
-}
-
 .ds-sheet .ds-dialog__footer {
   flex-flow: column;
   gap: 10px;

@@ -13,7 +13,7 @@ function subscribe(onChange: () => void) {
 const subscribeToNothing = () => () => {};
 
 /** Whether an open modal is shown as a bottom sheet: on narrow screens, and only with the app density. */
-export function useSheet(ref: RefObject<HTMLElement>, open: boolean): boolean {
+export function useSheet(ref: RefObject<HTMLElement | null>, open: boolean): boolean {
   return useSyncExternalStore(
     open ? subscribe : subscribeToNothing,
     () => open && window.matchMedia(NARROW).matches && !!ref.current?.closest('[data-density="app"]'),

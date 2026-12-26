@@ -35,8 +35,14 @@
 
 .ds-tag--outline {
   background: transparent;
-  border-color: currentColor;
+  border-color: var(--ds-border-tag);
   color: inherit;
+}
+
+.ds-tag--owner {
+  background: var(--ds-bg-owner);
+  border-color: currentColor;
+  color: var(--ds-fg-owner);
 }
 
 /* Status tags are meant for ink surfaces only */

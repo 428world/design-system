@@ -40,5 +40,19 @@ export const Colors: Story = {
   ),
 };
 
+/** Icons for roles, members and the archive. */
+export const MembersAndArchive: Story = {
+  render: ({ size }) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 32, font: 'var(--ds-text-label)' }}>
+      {(['crown', 'user', 'user-minus', 'shield', 'archive', 'eye', 'undo'] as const).map((name) => (
+        <span key={name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+          <Icon name={name} size={size} />
+          {name}
+        </span>
+      ))}
+    </div>
+  ),
+};
+
 /** Icons are decorative by default. Pass `label` when the icon carries meaning on its own. */
 export const WithLabel: Story = { args: { name: 'check', label: 'Completed' } };

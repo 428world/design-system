@@ -29,3 +29,13 @@ export const WithError: Story = {
 export const Disabled: Story = {
   args: { disabled: true, defaultValue: 'Iron farm next to the main storage.' },
 };
+
+export const HiddenLabel: Story = {
+  args: {
+    label: 'Write a comment',
+    hideLabel: true,
+    placeholder: 'Write a comment…',
+    helperText: undefined,
+    maxLength: undefined,
+  },
+};

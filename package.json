@@ -34,8 +34,8 @@
     "test:package": "bash test/package/run.sh"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "11.0.7",

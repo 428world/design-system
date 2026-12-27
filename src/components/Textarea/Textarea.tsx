@@ -7,13 +7,15 @@ import './Textarea.css';
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
+  /** Visually hide the label (it stays available to screen readers). */
+  hideLabel?: boolean;
   helperText?: string;
   /** Error message. When set, the field is marked invalid. */
   error?: string;
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { label, helperText, error, rows = 4, id, className, ...rest },
+  { label, hideLabel = false, helperText, error, rows = 4, id, className, ...rest },
   ref,
 ) {
   const autoId = useId();
@@ -21,7 +23,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const describedBy = error ? `${textareaId}-error` : helperText ? `${textareaId}-helper` : undefined;
   return (
     <div className={cx('ds-root', 'ds-field', className)}>
-      <label className="ds-field__label" htmlFor={textareaId}>
+      <label className={hideLabel ? 'ds-visually-hidden' : 'ds-field__label'} htmlFor={textareaId}>
         {label}
       </label>
       <textarea

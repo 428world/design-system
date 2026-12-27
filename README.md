@@ -8,7 +8,7 @@ Paper background, ink text, and `#E74161` reserved for emphasis.
 
 ## Installation
 
-The package ships TypeScript source and has no build step, so the application needs a bundler that compiles it. It is tested with Vite and React 18.
+The package ships TypeScript source and has no build step, so the application needs a bundler that compiles it. It is tested with Vite and React 19.
 
 1. Install the package from npm:
 
